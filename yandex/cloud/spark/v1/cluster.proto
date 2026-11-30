@@ -144,7 +144,7 @@ message Cluster {
   // Service account that will be used to access a YC resources.
   string service_account_id = 11 [(length) = "<=50"];
 
-  // Cloud logging configuration.
+  // Logging configuration.
   LoggingConfig logging = 12;
 
   // Aggregated cluster health.
@@ -297,15 +297,31 @@ message Metastore {
 
 // Logging Config.
 message LoggingConfig {
-  // Logging is enabled.
-  bool enabled = 1;
+  // Monium logging configuration.
+  message MoniumLoggingConfig {
+  }
+
+  // Unsupported. Ignored. Configure monium to enable delivery.
+  // To disable delivery on update, clear logging with the logging update mask.
+  bool enabled = 1 [deprecated = true];
   // Destination.
   oneof destination {
-    // Folder ID.
-    string folder_id = 2 [(pattern) = "([a-zA-Z][-a-zA-Z0-9_.]{0,63})?"];
+    // Logs should be written to default log group for specified folder.
+    // Unsupported. Requests specifying this destination are rejected. Use monium instead.
+    string folder_id = 2 [
+      (pattern) = "([a-zA-Z][-a-zA-Z0-9_.]{0,63})?",
+      deprecated = true
+    ];
 
     // Logging Group ID.
-    string log_group_id = 3 [(pattern) = "([a-zA-Z][-a-zA-Z0-9_.]{0,63})?"];
+    // Unsupported. Requests specifying this destination are rejected. Use monium instead.
+    string log_group_id = 3 [
+      (pattern) = "([a-zA-Z][-a-zA-Z0-9_.]{0,63})?",
+      deprecated = true
+    ];
+
+    // Required to enable log delivery. An empty Monium configuration uses the default cluster.
+    MoniumLoggingConfig monium = 4;
   }
 }
 

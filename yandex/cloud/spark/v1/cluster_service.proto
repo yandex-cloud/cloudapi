@@ -189,7 +189,7 @@ message CreateClusterRequest {
     (required) = true
   ];
 
-  // Cloud logging configuration.
+  // Logging configuration.
   LoggingConfig logging = 9;
 
   // Deprecated. Use maintenance_windows instead.
@@ -247,7 +247,7 @@ message UpdateClusterRequest {
   // Service account used to access Cloud resources.
   string service_account_id = 9 [(length) = "<=50"];
 
-  // Cloud logging configuration.
+  // Logging configuration.
   LoggingConfig logging = 10;
 
   // Deprecated. Use maintenance_windows instead.
