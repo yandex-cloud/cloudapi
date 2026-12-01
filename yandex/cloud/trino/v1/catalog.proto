@@ -209,7 +209,7 @@ message FileSystem {
     string aws_access_key = 1 [(required) = true];
 
     // AWS secret key.
-    string aws_secret_key = 2 [(required) = true];
+    string aws_secret_key = 2;
 
     // AWS endpoint.
     string aws_endpoint = 3 [
@@ -324,10 +324,7 @@ message PostgresqlConnection {
     ];
 
     // Password of the Postgresql user.
-    string password = 3 [
-      (length) = "0-128",
-      (required) = true
-    ];
+    string password = 3 [(length) = "0-128"];
   }
 
   message ConnectionManager {
@@ -399,10 +396,7 @@ message ClickhouseConnection {
     ];
 
     // Password of the Clickhouse user.
-    string password = 3 [
-      (length) = "0-128",
-      (required) = true
-    ];
+    string password = 3 [(length) = "0-128"];
   }
 
   message ConnectionManager {
@@ -500,10 +494,7 @@ message OracleConnection {
     ];
 
     // Password of the Oracle user.
-    string password = 3 [
-      (length) = "0-128",
-      (required) = true
-    ];
+    string password = 3 [(length) = "0-128"];
   }
 
   oneof type {
@@ -546,10 +537,7 @@ message SQLServerConnection {
     ];
 
     // Password of the SQLServer user.
-    string password = 3 [
-      (length) = "0-128",
-      (required) = true
-    ];
+    string password = 3 [(length) = "0-128"];
   }
 
   oneof type {
@@ -592,10 +580,7 @@ message MysqlConnection {
     ];
 
     // Password of the MySQL user.
-    string password = 3 [
-      (length) = "0-128",
-      (required) = true
-    ];
+    string password = 3 [(length) = "0-128"];
   }
 
   message ConnectionManager {
@@ -660,10 +645,7 @@ message GreenplumConnection {
     ];
 
     // Password of the Greenplum/Cloudberry user.
-    string password = 3 [
-      (length) = "0-128",
-      (required) = true
-    ];
+    string password = 3 [(length) = "0-128"];
   }
 
   message ConnectionManager {

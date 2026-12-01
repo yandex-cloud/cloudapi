@@ -31,6 +31,19 @@ services:
       - method: Create
       - method: Delete
 
+  - name: FederationService
+    tools:
+      - method: Get
+      - method: List
+      - method: Create
+      - method: Update
+      - method: Delete
+        disabled: true
+      - method: ListAccessBindings
+      - method: SetAccessBindings
+        disabled: true
+      - method: UpdateAccessBindings
+
   - name: IamTokenService
     tools:
       - method: Create

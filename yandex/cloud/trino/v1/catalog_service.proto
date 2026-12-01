@@ -52,6 +52,18 @@ service CatalogService {
     };
   };
 
+  // Sets the complete list of catalogs in a Trino cluster.
+  rpc Set(SetCatalogsRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "SetCatalogsMetadata"
+      response: "SetCatalogsResponse"
+    };
+    option (google.api.http) = {
+      body: "*"
+      post: "/managed-trino/v1/clusters/{cluster_id}/catalogs:set"
+    };
+  };
+
   // Deletes the specified Trino Catalog.
   rpc Delete(DeleteCatalogRequest) returns (operation.Operation) {
     option (api.operation) = {
@@ -180,4 +192,35 @@ message DeleteCatalogMetadata {
 
   // ID of the catalog that is being deleted.
   string catalog_id = 2;
+}
+
+message SetCatalogsRequest {
+  // ID of the Trino cluster whose catalog list is updated.
+  string cluster_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+
+  // Complete desired catalog list. Existing catalogs omitted here are deleted.
+  // Secret values, such as passwords, are preserved if set to the empty value.
+  // Changing a JDBC connection URL requires an explicit password.
+  repeated CatalogEntry catalogs = 2 [(size) = "<=100"];
+}
+
+message CatalogEntry {
+  // ID of an existing catalog. Omit to create a new catalog.
+  string catalog_id = 1 [(length) = "<=50"];
+
+  // Complete desired catalog specification.
+  CatalogSpec catalog = 2 [(required) = true];
+}
+
+message SetCatalogsMetadata {
+  // ID of the Trino cluster whose catalogs are being updated.
+  string cluster_id = 1;
+}
+
+message SetCatalogsResponse {
+  // Complete resulting catalog list.
+  repeated Catalog catalogs = 1;
 }
