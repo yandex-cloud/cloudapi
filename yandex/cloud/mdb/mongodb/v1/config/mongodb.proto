@@ -475,6 +475,10 @@ message MongosConfig {
     // stored on the database to the diagnostic log.
     // https://mongo-db.ru/reference/configuration-options/index.html#mongodb-setting-security.redactClientLogData
     google.protobuf.BoolValue redact_client_log_data = 14;
+
+    // The interval in milliseconds at which mongos monitors replica set members.
+    // The default is 10000. Changing this setting requires a restart.
+    google.protobuf.Int64Value heartbeat_frequency_ms = 15 [(value) = "500-10000"];
   }
 
   message AuditLog {

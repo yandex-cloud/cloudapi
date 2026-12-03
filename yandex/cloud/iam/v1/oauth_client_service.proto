@@ -82,7 +82,10 @@ message ListOAuthClientsRequest {
 
   // ID of the folder to list oauth clients for
   // To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request.
-  string folder_id = 3 [(length) = "<=50"];
+  string folder_id = 3 [
+    (length) = "<=50",
+    (pattern) = "([a-z][-_0-9a-zA-Z.]*)?"
+  ];
 }
 
 message ListOAuthClientsResponse {
@@ -165,6 +168,7 @@ message CreateOAuthClientRequest {
   // To get the folder ID, use a [yandex.cloud.resourcemanager.v1.FolderService.List] request.
   string folder_id = 4 [
     (length) = "<=255",
+    (pattern) = "[a-z][-_0-9a-zA-Z.]*",
     (required) = true
   ];
 

@@ -113,6 +113,7 @@ message CreateFederationRequest {
   // To get the folder ID, make a [yandex.cloud.resourcemanager.v1.FolderService.List] request.
   string folder_id = 2 [
     (length) = "<=50",
+    (pattern) = "[a-z][-_0-9a-zA-Z.]*",
     (required) = true
   ];
 
@@ -216,6 +217,7 @@ message ListFederationsRequest {
   // To get the folder ID, make a [yandex.cloud.resourcemanager.v1.FolderService.List] request.
   string folder_id = 1 [
     (length) = "<=50",
+    (pattern) = "[a-z][-_0-9a-zA-Z.]*",
     (required) = true
   ];
 

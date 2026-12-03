@@ -87,6 +87,7 @@ service PublicSubnetService {
     };
     option (google.api.method_signature) = "cloud_id,folder_id,public_subnet_id";
   };
+
 }
 
 message GetPublicSubnetRequest {
