@@ -228,6 +228,8 @@ message CreateClusterConfigSpec {
   repeated CreateSubclusterConfigSpec subclusters_spec = 3;
 }
 
+// Configuration changes for an existing subcluster.
+// (-- api-linter: yc::1704::file-separation=disabled --)
 message UpdateSubclusterConfigSpec {
   // ID of the subcluster to update.
   // To get the subcluster ID make a [SubclusterService.List] request.
@@ -316,8 +318,8 @@ message CreateClusterRequest {
   // Deletion Protection inhibits deletion of the cluster
   bool deletion_protection = 13;
 
-  // ID of the cloud logging log group to write logs. If not set, logs will not be sent to logging service
-  string log_group_id = 14;
+  // Deprecated. Accepted for compatibility with existing clients and ignored.
+  string log_group_id = 14 [deprecated = true];
 
   // Environment of the cluster
   Cluster.Environment environment = 15;
@@ -383,8 +385,8 @@ message UpdateClusterRequest {
   // Deletion Protection inhibits deletion of the cluster
   bool deletion_protection = 12;
 
-  // ID of the cloud logging log group to write logs. If not set, logs will not be sent to logging service
-  string log_group_id = 13;
+  // Deprecated. Accepted for compatibility with existing clients and ignored.
+  string log_group_id = 13 [deprecated = true];
 
   // ID of the new service account to be used by the Instance Groups service.
   string autoscaling_service_account_id = 14;
@@ -531,7 +533,10 @@ message ListUILinksRequest {
 }
 
 message UILink {
+  // Name of the web interface.
   string name = 1;
+
+  // URL of the web interface.
   string url = 2;
 }
 

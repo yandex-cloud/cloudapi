@@ -37,7 +37,11 @@ message Cluster {
 
   enum Environment {
     ENVIRONMENT_UNSPECIFIED = 0;
+
+    // Production environment.
     PRODUCTION = 1;
+
+    // Prestable environment.
     PRESTABLE = 2;
   }
 
@@ -95,9 +99,8 @@ message Cluster {
   // Deletion Protection inhibits deletion of the cluster
   bool deletion_protection = 17;
 
-  // ID of the cloud logging log group to write logs. If not set, default log group for the folder will be used.
-  // To prevent logs from being sent to the cloud set cluster property dataproc:disable_cloud_logging = true
-  string log_group_id = 18;
+  // Deprecated. Always empty.
+  string log_group_id = 18 [deprecated = true];
 
   // Environment of the cluster
   Environment environment = 19;
@@ -124,18 +127,44 @@ message HadoopConfig {
   enum Service {
 
     SERVICE_UNSPECIFIED = 0;
+
+    // Apache Hadoop Distributed File System.
     HDFS = 1;
+
+    // Apache Hadoop YARN resource manager.
     YARN = 2;
+
+    // Apache Hadoop MapReduce processing framework.
     MAPREDUCE = 3;
+
+    // Apache Hive data warehouse.
     HIVE = 4;
+
+    // Apache Tez execution engine.
     TEZ = 5;
+
+    // Apache ZooKeeper coordination service.
     ZOOKEEPER = 6;
+
+    // Apache HBase distributed database.
     HBASE = 7;
+
+    // Apache Sqoop data transfer tool.
     SQOOP = 8;
+
+    // Apache Flume log collection service.
     FLUME = 9;
+
+    // Apache Spark data processing engine.
     SPARK = 10;
+
+    // Apache Zeppelin web notebook.
     ZEPPELIN = 11;
+
+    // Apache Oozie workflow scheduler.
     OOZIE = 12;
+
+    // Apache Livy REST service for Apache Spark.
     LIVY = 13;
   }
 
@@ -146,6 +175,11 @@ message HadoopConfig {
   // the service and the property.
   // For example, use the key 'hdfs:dfs.replication' to set the `dfs.replication` property
   // in the file `/etc/hadoop/conf/hdfs-site.xml`.
+  //
+  // Logs are delivered to Monium in the cluster folder.
+  // Set `dataproc:disable_logging` to `true` to disable delivery.
+  // Set `dataproc:logging_min_level` to `TRACE`, `DEBUG`, `INFO`, `WARN`, `ERROR`, or `FATAL`
+  // to choose the minimum severity to deliver. The default is `TRACE`.
   map<string, string> properties = 2;
 
   // List of public SSH keys to access to cluster hosts.

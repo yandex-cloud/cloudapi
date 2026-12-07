@@ -9,8 +9,6 @@ option go_package = "github.com/yandex-cloud/go-genproto/yandex/cloud/searchapi/
 option java_package = "yandex.cloud.api.search.v2";
 
 // A set of methods for searching Smart Snippets.
-//
-// This service is not implemented yet.
 service SmartSnippetService {
   // Returns Smart Snippets for documents matching the query.
   rpc Search(SmartSnippetSearchRequest) returns (SmartSnippetSearchResponse) {
@@ -73,6 +71,9 @@ message SmartSnippetSearchRequest {
 
   // Common search settings.
   SmartSnippetSearchOptions search_options = 3;
+
+  // Settings for assembling the information context.
+  SmartSnippetEnricherOptions enricher_options = 4;
 }
 
 // Common Smart Snippets search settings.
@@ -93,6 +94,19 @@ message SmartSnippetSearchOptions {
   // Maximum number of results to return. Values from 1 to 20 are supported.
   // When omitted, the default value is `10`.
   optional int64 results_count = 5 [(value) = "1-20"];
+}
+
+// Settings for assembling the information context.
+message SmartSnippetEnricherOptions {
+  reserved 1 to 2;
+
+  // Separator between selected fragments that are adjacent in the source text.
+  // An empty string joins them without a separator. Omitting the field uses the default separator.
+  optional string adjacent_fragment_separator = 3 [(length) = "<=64"];
+
+  // Separator between selected fragments separated by omitted text in the source.
+  // An empty string joins them without a separator. Omitting the field uses the default separator.
+  optional string non_adjacent_fragment_separator = 4 [(length) = "<=64"];
 }
 
 // Response containing Smart Snippets.

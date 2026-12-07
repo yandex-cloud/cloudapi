@@ -7,11 +7,12 @@ option java_package = "yandex.cloud.api.mdb.postgresql.v1";
 
 // ClientTLSMode defines how TLS is used for client connections to Odyssey.
 enum ClientTLSMode {
-  // The mode is not set explicitly. The cluster uses the CLIENT_TLS_MODE_ALLOW rules.
+  // Create uses CLIENT_TLS_MODE_REQUIRE when the mode is omitted or unspecified.
+  // Existing clusters with no explicit mode use the CLIENT_TLS_MODE_ALLOW rules.
   CLIENT_TLS_MODE_UNSPECIFIED = 0;
 
-  // Default TLS rules: connections to hosts with public access require TLS,
-  // other client connections are accepted with or without TLS.
+  // Connections to hosts with public access require TLS.
+  // Other client connections are accepted with or without TLS.
   CLIENT_TLS_MODE_ALLOW = 1;
 
   // Require TLS for client connections.
