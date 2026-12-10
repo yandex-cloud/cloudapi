@@ -78,5 +78,8 @@ message Instance {
 
     // Subscription deleted.
     DELETED = 6;
+
+    // The initial purchase was cancelled before its first billing event.
+    PURCHASE_CANCELLED = 7;
   }
 }

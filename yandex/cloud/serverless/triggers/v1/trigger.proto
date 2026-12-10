@@ -11,6 +11,10 @@ option go_package = "github.com/yandex-cloud/go-genproto/yandex/cloud/serverless
 option java_package = "yandex.cloud.api.serverless.triggers.v1";
 
 enum TriggerType {
+  reserved 4, 12;
+  reserved "IOT_MESSAGE";
+  reserved "IOT_BROKER_MESSAGE";
+
   TRIGGER_TYPE_UNSPECIFIED = 0;
 
   // The trigger is activated on a timer.
@@ -19,12 +23,6 @@ enum TriggerType {
   // The trigger is activated by messages from a message queue.
   // Only Message Queue is currently supported.
   MESSAGE_QUEUE = 3;
-
-  // The trigger is activated by messages from IoT Core.
-  IOT_MESSAGE = 4;
-
-  // The trigger is activated by messages from IoT Core broker.
-  IOT_BROKER_MESSAGE = 12;
 
   // The trigger is activated by Object Storage events.
   OBJECT_STORAGE = 5;
@@ -80,7 +78,9 @@ message Trigger {
   Status status = 9;
   // Description of a rule for trigger activation.
   message Rule {
-    reserved 1, 7 to 8;
+    reserved 1, 4, 7 to 8;
+    reserved "iot_message";
+    reserved "iot_broker_message";
 
     oneof rule {
       option (exactly_one) = true;
@@ -91,12 +91,6 @@ message Trigger {
 
       // Rule for a message queue trigger.
       MessageQueue message_queue = 3;
-
-      // Rule for a IoT Core trigger.
-      IoTMessage iot_message = 4;
-
-      // Rule for a IoT Core Broker trigger.
-      IoTBrokerMessage iot_broker_message = 14;
 
       // Rule for an Object Storage trigger.
       ObjectStorage object_storage = 5;
@@ -350,63 +344,6 @@ message Trigger {
 
       // Instructions for starting a workflow once.
       StartWorkflowOnce start_workflow = 104;
-    }
-  }
-
-  // Rule for activating a IoT Core trigger.
-  message IoTMessage {
-    reserved 5 to 100;
-
-    // ID of the IoT Core registry.
-    string registry_id = 1 [(required) = true];
-
-    // ID of the IoT Core device in the registry.
-    string device_id = 2;
-
-    // MQTT topic whose messages activate the trigger.
-    string mqtt_topic = 3;
-
-    // Batch settings for processing events.
-    BatchSettings batch_settings = 4;
-    // Action to be executed when the there's a new message in the MQTT topic.
-    oneof action {
-      option (exactly_one) = true;
-
-      // Instructions for invoking a function with retries as needed.
-      InvokeFunctionWithRetry invoke_function = 101;
-
-      // Instructions for invoking a container with retries as needed.
-      InvokeContainerWithRetry invoke_container = 102;
-
-      // Instructions for broadcasting to API gateway websocket once.
-      GatewayWebsocketBroadcast gateway_websocket_broadcast = 103;
-    }
-  }
-
-  // Rule for activating a IoT Core Broker trigger.
-  message IoTBrokerMessage {
-    reserved 4 to 100;
-
-    // ID of the IoT Core broker.
-    string broker_id = 1 [(required) = true];
-
-    // MQTT topic whose messages activate the trigger.
-    string mqtt_topic = 2;
-
-    // Batch settings for processing events.
-    BatchSettings batch_settings = 3;
-    // Action to be executed when the there's a new message in the MQTT topic.
-    oneof action {
-      option (exactly_one) = true;
-
-      // Instructions for invoking a function with retries as needed.
-      InvokeFunctionWithRetry invoke_function = 101;
-
-      // Instructions for invoking a container with retries as needed.
-      InvokeContainerWithRetry invoke_container = 102;
-
-      // Instructions for broadcasting to API gateway websocket once.
-      GatewayWebsocketBroadcast gateway_websocket_broadcast = 103;
     }
   }
 

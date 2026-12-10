@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package yandex.cloud.monitoring.v3;
+
+option go_package = "github.com/yandex-cloud/go-genproto/yandex/cloud/monitoring/v3;monitoring";
+option java_package = "yandex.cloud.api.monitoring.v3";
+
+message TextAlignment {
+  // Uses left alignment by default.
+  HorizontalAlignment horizontal = 1;
+
+  // Uses top alignment by default.
+  VerticalAlignment vertical = 2;
+}
+
+enum HorizontalAlignment {
+  HORIZONTAL_ALIGNMENT_UNSPECIFIED = 0;
+
+  // Align text to the left edge of the tile.
+  HORIZONTAL_ALIGNMENT_LEFT = 1;
+
+  // Center text horizontally within the tile.
+  HORIZONTAL_ALIGNMENT_CENTER = 2;
+
+  // Align text to the right edge of the tile.
+  HORIZONTAL_ALIGNMENT_RIGHT = 3;
+}
+
+enum VerticalAlignment {
+  VERTICAL_ALIGNMENT_UNSPECIFIED = 0;
+
+  // Align text to the top edge of the tile.
+  VERTICAL_ALIGNMENT_TOP = 1;
+
+  // Center text vertically within the tile.
+  VERTICAL_ALIGNMENT_CENTER = 2;
+
+  // Align text to the bottom edge of the tile.
+  VERTICAL_ALIGNMENT_BOTTOM = 3;
+}

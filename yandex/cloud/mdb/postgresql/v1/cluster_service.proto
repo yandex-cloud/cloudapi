@@ -11,6 +11,7 @@ import "yandex/cloud/access/access.proto";
 import "yandex/cloud/api/operation.proto";
 import "yandex/cloud/mdb/operationlog/v1/operation_log.proto";
 import "yandex/cloud/mdb/postgresql/v1/backup.proto";
+import "yandex/cloud/mdb/postgresql/v1/balancer.proto";
 import "yandex/cloud/mdb/postgresql/v1/client_tls_mode.proto";
 import "yandex/cloud/mdb/postgresql/v1/cluster.proto";
 import "yandex/cloud/mdb/postgresql/v1/config/host11.proto";
@@ -1057,7 +1058,6 @@ message ConfigSpec {
   reserved 20;
   reserved 26;
   reserved 31;
-  reserved 33;
   // Version of PostgreSQL used in the cluster.
   // Possible values: `11`, `12`, `13`, `13_1c`, `14`, `14_1c`, `15`, `15_1c`, `16`, `16_1c`, `17`, `17_1c`, `18`, `18_1c`, `19`, `19_1c`
   string version = 1;
@@ -1136,6 +1136,9 @@ message ConfigSpec {
 
   // Cluster-wide Connection Manager integration configuration
   yandex.cloud.mdb.v1.ClusterConnectionManager connection_manager = 32;
+
+  // Configuration of PostgreSQL load balancer.
+  BalancerConfig balancer_config = 33;
 
   // Configuration of managed pg_repack.
   ManagedRepack managed_repack = 34;

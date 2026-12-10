@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package yandex.cloud.billing.v1;
+
+option go_package = "github.com/yandex-cloud/go-genproto/yandex/cloud/billing/v1;billing";
+option java_package = "yandex.cloud.api.billing.v1";
+
+// A product with the SKUs used to calculate its consumption.
+// Product names and descriptions are localized using the Accept-Language header.
+message Product {
+  // Stable ID of the product, preserved across catalog revisions.
+  string id = 1;
+
+  // Name of the product, localized using the Accept-Language header.
+  string name = 2;
+
+  // ID of the service. To get the service ID, use [ServiceService.List].
+  string service_id = 3;
+
+  // IDs of SKUs required by the product.
+  // Use [SkuService.Get] to retrieve SKU descriptions and prices.
+  repeated string required_sku_ids = 4;
+
+  // IDs of optional SKUs available for configuring the product.
+  repeated string optional_sku_ids = 5;
+
+  // Product tag names mapped to their values.
+  // Use these names and values in [ListProductsRequest.product_tag_filters].
+  map<string, string> product_tags = 6;
+
+  // Plain-text description of the product, localized using the Accept-Language header.
+  // Empty if no description is available. Clients must render it as text, not markup.
+  string description = 7;
+}
+
+// A product tag and the values available for filtering products.
+message ProductTag {
+  // Technical name of the tag used as a product filter key.
+  string name = 1;
+
+  // Display name, localized using the Accept-Language header.
+  string translated_name = 2;
+
+  // Values available for this tag among matching public products.
+  repeated ProductTagValue values = 3;
+}
+
+// An available value of a product tag.
+message ProductTagValue {
+  // Technical value used in product tag filters.
+  string value = 1;
+
+  // Display value, localized using the Accept-Language header.
+  string translated_value = 2;
+}

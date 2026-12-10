@@ -77,7 +77,7 @@ message UserPool {
 // Device orders are identified by device_id and server_type. Physical characteristics
 // may be absent; separate component selections must not accompany device_id.
 message UserConfiguration {
-  reserved 6 to 9, 11;
+  reserved 6 to 9, 11, 15 to 16;
 
   // ID of the configuration.
   string configuration_id = 1 [
@@ -111,6 +111,14 @@ message UserConfiguration {
 
   // Type of server determined by the selected configuration. Ignored on input.
   ServerType server_type = 14 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // ID of the product selected for the server order.
+  // To get available product IDs, use [ConfigurationService.ListServerProducts].
+  // Leave empty to order a general-purpose server.
+  string server_product_id = 17 [
+    (google.api.field_behavior) = OPTIONAL,
+    (google.api.field_behavior) = IMMUTABLE
+  ];
 }
 
 enum MountingAvailability {

@@ -8,7 +8,9 @@ import "yandex/cloud/monitoring/v3/downsampling.proto";
 import "yandex/cloud/monitoring/v3/fill.proto";
 import "yandex/cloud/monitoring/v3/sort_order.proto";
 import "yandex/cloud/monitoring/v3/table_settings.proto";
+import "yandex/cloud/monitoring/v3/text_alignment.proto";
 import "yandex/cloud/monitoring/v3/thresholds.proto";
+import "yandex/cloud/monitoring/v3/title_visibility.proto";
 import "yandex/cloud/monitoring/v3/unit_format.proto";
 import "yandex/cloud/validation.proto";
 
@@ -17,6 +19,8 @@ option java_package = "yandex.cloud.api.monitoring.v3";
 
 // Chart widget.
 message ChartWidget {
+  reserved 12 to 14;
+
   // Query settings.
   message Queries {
     // Query target.
@@ -273,6 +277,9 @@ message ChartWidget {
 
       // Show sparkline
       bool show_sparkline = 5;
+
+      // Text alignment within stat tiles.
+      TextAlignment text_alignment = 6;
     }
 
     // Visualization type.
@@ -614,4 +621,7 @@ message ChartWidget {
 
   // Threshold settings
   Thresholds thresholds = 11;
+
+  // Controls visibility of the widget title for all visualization types.
+  TitleVisibility title_visibility = 15;
 }

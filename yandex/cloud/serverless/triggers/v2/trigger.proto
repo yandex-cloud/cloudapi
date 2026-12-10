@@ -68,7 +68,9 @@ message Trigger {
 // Source defines the event source for a trigger.
 // Exactly one source type must be specified.
 message Source {
-  reserved 6, 10;
+  reserved 6, 10 to 12;
+  reserved "iot_message";
+  reserved "iot_broker_message";
 
   oneof source {
     option (exactly_one) = true;
@@ -96,12 +98,6 @@ message Source {
 
     // Container Registry source: fires on image and tag events.
     ContainerRegistry container_registry = 9;
-
-    // IoT Core source: fires on matching IoT Core messages.
-    IoTMessage iot_message = 11;
-
-    // IoT Core Broker source: fires on matching IoT Core Broker messages.
-    IoTBrokerMessage iot_broker_message = 12;
 
     // Telegram source: fires on Telegram bot updates.
     TelegramMessage telegram_message = 13;
@@ -302,33 +298,6 @@ message Logging {
 
   // Batch settings for accumulating log events.
   BatchSettings batch_settings = 6;
-}
-
-// Triggers on IoT Core events matching the specified filters.
-message IoTMessage {
-  // ID of the IoT Core registry.
-  string registry_id = 1 [(required) = true];
-
-  // ID of the IoT Core device in the registry.
-  string device_id = 2;
-
-  // MQTT topic whose messages activate the trigger.
-  string mqtt_topic = 3;
-
-  // Batch settings for processing events.
-  BatchSettings batch_settings = 4;
-}
-
-// Triggers on IoT Core Broker events matching the specified filters.
-message IoTBrokerMessage {
-  // ID of the IoT Core broker.
-  string broker_id = 1 [(required) = true];
-
-  // MQTT topic whose messages activate the trigger.
-  string mqtt_topic = 2; // MQTT wildcards with '#' and '+'
-
-  // Batch settings for processing events.
-  BatchSettings batch_settings = 3;
 }
 
 message TelegramMessage {

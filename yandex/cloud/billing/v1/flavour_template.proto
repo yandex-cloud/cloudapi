@@ -1,0 +1,235 @@
+syntax = "proto3";
+
+package yandex.cloud.billing.v1;
+
+option go_package = "github.com/yandex-cloud/go-genproto/yandex/cloud/billing/v1;billing";
+option java_package = "yandex.cloud.api.billing.v1";
+
+// A set of parameters used to configure a product for consumption calculation.
+// SKU references must belong to the product's returned required or optional SKU IDs.
+message FlavourTemplate {
+  // Parameter definitions for configuring the product.
+  repeated ProductParameterDefinition parameters = 1;
+}
+
+// Definition of a product calculation parameter, including its input constraints
+// and the SKUs to which it applies.
+message ProductParameterDefinition {
+  // Type of a product calculation parameter.
+  enum Type {
+    // Parameter type is not specified.
+    TYPE_UNSPECIFIED = 0;
+
+    // Selection from a list of string values.
+    ENUM = 1;
+
+    // Integer input.
+    INTEGER = 2;
+
+    // Floating-point input.
+    FLOAT = 3;
+
+    // Boolean input.
+    BOOLEAN = 4;
+
+    // Integer input with a configured step.
+    INTEGER_STEPPED = 5;
+
+    // Usage quantity selected from configured options.
+    USAGE_QUANTITY = 6;
+
+    // Value calculated using a formula.
+    FORMULA = 7;
+
+    // Integer input with bounds and step calculated using formulas.
+    INTEGER_FORMULA = 8;
+
+    // Selection of a preset assigning multiple integer values.
+    INTEGER_MULTIPLE = 9;
+  }
+
+  // Allowed values of an enumeration parameter.
+  message EnumConstraints {
+    // Allowed values of the enumeration parameter.
+    repeated string values = 1;
+  }
+
+  // Bounds, step and suggested values of an integer parameter.
+  message IntegerConstraints {
+    // Minimum parameter value.
+    int64 min = 1;
+
+    // Maximum parameter value.
+    int64 max = 2;
+
+    // Step between parameter values.
+    int64 step = 3;
+
+    // Predefined integer values offered for selection.
+    repeated int64 predefined_values = 4;
+  }
+
+  // Expressions used to calculate the bounds and step of an integer parameter.
+  message IntegerFormulaConstraints {
+    // JMESPath expression used to calculate the minimum value.
+    string jmespath_expression_min = 1;
+
+    // JMESPath expression used to calculate the maximum value.
+    string jmespath_expression_max = 2;
+
+    // JMESPath expression used to calculate the step.
+    string jmespath_expression_step = 3;
+
+    // Predefined integer values offered for selection.
+    repeated int64 predefined_values = 4;
+  }
+
+  // Bounds and step of a floating-point parameter.
+  message FloatConstraints {
+    // Minimum parameter value.
+    double min = 1;
+
+    // Maximum parameter value.
+    double max = 2;
+
+    // Step between parameter values.
+    double step = 3;
+  }
+
+  // Default setting of a boolean parameter.
+  message BooleanConstraints {
+    // Default boolean value.
+    bool default_value = 1;
+  }
+
+  // Available options for a usage quantity parameter.
+  message UsageQuantityConstraints {
+    // A group of values forming a usage quantity option.
+    message Option {
+      // String values forming this usage quantity option.
+      repeated string values = 1;
+    }
+
+    // Available usage quantity options.
+    repeated Option options = 1;
+  }
+
+  // Expression used to calculate a parameter value.
+  message FormulaConstraints {
+    // JMESPath expression used to calculate the parameter value.
+    string jmespath_expression = 1;
+  }
+
+  // Named presets that assign integer values to calculation tags.
+  message IntegerMultipleConstraints {
+    // A selectable preset containing integer assignments and an optional visibility condition.
+    message Preset {
+      // An integer assignment to a calculation tag for the selected product SKUs.
+      message Value {
+        // Name of the calculation tag receiving this value.
+        string tag_name = 1;
+
+        // IDs of product SKUs to which this parameter or assignment applies.
+        // An empty list selects all SKUs of the product.
+        // IDs refer to [Product.required_sku_ids] or [Product.optional_sku_ids].
+        repeated string sku_id_filter = 2;
+
+        // Integer value assigned to the calculation tag.
+        int64 value = 3;
+
+        // Unit used to enter and display the value.
+        // It is independent of the SKU consumption and pricing units.
+        string input_unit = 4;
+      }
+
+      // Technical name of the preset, used to identify the default selection.
+      string name = 1;
+
+      // Display name of the preset as defined in the product template.
+      string translated_name = 2;
+
+      // Integer assignments applied when this preset is selected.
+      repeated Value values = 3;
+
+      // JMESPath expression defining when the preset is available for selection.
+      // An empty expression makes the preset unconditionally available.
+      string visible_when = 4;
+    }
+
+    // Named presets available for this parameter.
+    repeated Preset presets = 1;
+  }
+
+  // Constraints associated with the parameter type.
+  message Constraint {
+    // Constraints selected according to the parameter type.
+    oneof constraint {
+      // Allowed enumeration values.
+      EnumConstraints enum_constraints = 1;
+
+      // Integer bounds, step and predefined values.
+      IntegerConstraints integer_constraints = 2;
+
+      // Floating-point bounds and step.
+      FloatConstraints float_constraints = 3;
+
+      // Boolean default value.
+      BooleanConstraints boolean_constraints = 4;
+
+      // Usage quantity options.
+      UsageQuantityConstraints usage_quantity_constraints = 5;
+
+      // Expression for a calculated value.
+      FormulaConstraints formula_constraints = 6;
+
+      // Expressions for integer bounds and step.
+      IntegerFormulaConstraints integer_formula_constraints = 7;
+
+      // Presets assigning integer values to calculation tags.
+      IntegerMultipleConstraints integer_multiple_constraints = 8;
+    }
+  }
+
+  // Technical name of the calculation parameter.
+  string name = 1;
+
+  // Display name, localized using the Accept-Language header.
+  string translated_name = 2;
+
+  // Whether the parameter is required to configure the product.
+  bool required = 3;
+
+  // Default parameter value encoded as a string.
+  // For an INTEGER_MULTIPLE parameter, identifies the default preset by name.
+  string default_value = 4;
+
+  // Whether the parameter is displayed in the product configuration form.
+  bool visible = 5;
+
+  // IDs of product SKUs to which this parameter or assignment applies.
+  // An empty list selects all SKUs of the product.
+  // IDs refer to [Product.required_sku_ids] or [Product.optional_sku_ids].
+  repeated string sku_id_filter = 6;
+
+  // Type of the parameter.
+  Type type = 7;
+
+  // Constraints corresponding to the parameter type.
+  Constraint constraint = 8;
+
+  // Display name of the parameter in Russian.
+  string translation_ru = 9;
+
+  // Display name of the parameter in English.
+  string translation_en = 10;
+
+  // Help text for the parameter in Russian.
+  string hint_ru = 11;
+
+  // Help text for the parameter in English.
+  string hint_en = 12;
+
+  // Unit used to enter and display the value.
+  // It is independent of the SKU consumption and pricing units.
+  string input_unit = 13;
+}

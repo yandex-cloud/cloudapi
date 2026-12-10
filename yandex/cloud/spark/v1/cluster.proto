@@ -301,26 +301,25 @@ message LoggingConfig {
   message MoniumLoggingConfig {
   }
 
-  // Unsupported. Ignored. Configure monium to enable delivery.
+  // Deprecated. Use monium instead.
+  // On create, true enables Monium delivery to the cluster folder.
   // To disable delivery on update, clear logging with the logging update mask.
   bool enabled = 1 [deprecated = true];
   // Destination.
   oneof destination {
-    // Logs should be written to default log group for specified folder.
-    // Unsupported. Requests specifying this destination are rejected. Use monium instead.
+    // Legacy Cloud Logging folder ID. Ignored on create.
     string folder_id = 2 [
       (pattern) = "([a-zA-Z][-a-zA-Z0-9_.]{0,63})?",
       deprecated = true
     ];
 
-    // Logging Group ID.
-    // Unsupported. Requests specifying this destination are rejected. Use monium instead.
+    // Deprecated. Use monium to enable log delivery. This Cloud Logging group ID is ignored on create.
     string log_group_id = 3 [
       (pattern) = "([a-zA-Z][-a-zA-Z0-9_.]{0,63})?",
       deprecated = true
     ];
 
-    // Required to enable log delivery. An empty Monium configuration uses the default cluster.
+    // Enables log delivery to Monium. An empty configuration uses the default cluster.
     MoniumLoggingConfig monium = 4;
   }
 }

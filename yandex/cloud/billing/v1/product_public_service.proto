@@ -1,0 +1,134 @@
+syntax = "proto3";
+
+package yandex.cloud.billing.v1;
+
+import "google/api/annotations.proto";
+import "yandex/cloud/billing/v1/flavour_template.proto";
+import "yandex/cloud/billing/v1/product.proto";
+import "yandex/cloud/validation.proto";
+
+option go_package = "github.com/yandex-cloud/go-genproto/yandex/cloud/billing/v1;billing";
+option java_package = "yandex.cloud.api.billing.v1";
+
+// A set of methods for retrieving public products and their calculation parameters.
+// All methods return only non-deprecated products with public product-level visibility.
+service ProductPublicService {
+  // Returns a product by its stable ID.
+  // Returns NOT_FOUND if the product does not exist or is unavailable under
+  // the service's availability rules.
+  rpc GetProduct(GetProductRequest) returns (Product) {
+    option (google.api.http) = {
+      get: "/billing/v1/products/{product_id}"
+    };
+  };
+
+  // Retrieves the list of products available under the service's availability rules.
+  // The response includes required and optional SKU IDs.
+  // Use SkuService to retrieve SKU descriptions and prices.
+  // Uses POST to send the tag filters as a JSON object in the request body.
+  // (-- api-linter: yc::1705::http-method-mapping=disabled
+  // POST is required to pass map filters in the JSON request body. --)
+  rpc ListProducts(ListProductsRequest) returns (ListProductsResponse) {
+    option (google.api.http) = {
+      body: "*"
+      post: "/billing/v1/products:list"
+    };
+  };
+
+  // Returns the parameter template for the specified available product.
+  // Returns NOT_FOUND if the product does not exist or is unavailable under
+  // the service's availability rules.
+  rpc GetFlavourTemplate(GetFlavourTemplateRequest) returns (GetFlavourTemplateResponse) {
+    option (google.api.http) = {
+      get: "/billing/v1/products/{product_id}:getFlavourTemplate"
+    };
+  };
+
+  // Returns product tags and values available for the specified service.
+  // Only products available under the service's availability rules and matching
+  // all selected tags contribute values to the response.
+  // Uses POST to send the tag filters as a JSON object in the request body.
+  // (-- api-linter: yc::1705::http-method-mapping=disabled
+  // POST is required to pass map filters in the JSON request body. --)
+  rpc GetAvailableProductTags(GetAvailableProductTagsRequest) returns (GetAvailableProductTagsResponse) {
+    option (google.api.http) = {
+      body: "*"
+      post: "/billing/v1/services/{service_id}:getAvailableProductTags"
+    };
+  };
+}
+
+// Request to retrieve an available product by its stable ID.
+message GetProductRequest {
+  // ID of the product returned by [ProductPublicService.ListProducts].
+  string product_id = 1 [(required) = true];
+}
+
+// Request to list public products.
+message ListProductsRequest {
+  // IDs of the services whose products should be returned.
+  // An empty list selects all services. At most 200 IDs are allowed.
+  repeated string service_ids = 1 [
+    (length) = "<=50",
+    (size) = "<=200"
+  ];
+
+  // Product tag names mapped to required values.
+  // A product must match all entries. An empty map disables tag filtering.
+  // Use [ProductPublicService.GetAvailableProductTags] to discover available values.
+  map<string, string> product_tag_filters = 2;
+
+  // Maximum number of products to return.
+  // Zero selects the default value of 100; the maximum value is 1000.
+  // Pagination is applied after all request filters and service availability rules.
+  int64 page_size = 3 [(value) = "0-1000"];
+
+  // Token of the page to retrieve.
+  // To get the next page, use [ListProductsResponse.next_page_token]
+  // from the previous response and keep the other request parameters unchanged.
+  string page_token = 4 [(length) = "<=100"];
+}
+
+// A page of public products.
+message ListProductsResponse {
+  // Products matching the request filters and service availability rules.
+  repeated Product products = 1;
+
+  // Token to retrieve the next page using [ListProductsRequest.page_token].
+  // An empty token indicates that there are no more products in the result.
+  string next_page_token = 2;
+}
+
+// Request to retrieve a product parameter template.
+message GetFlavourTemplateRequest {
+  // ID of the product returned by [ProductPublicService.ListProducts] or [ProductPublicService.GetProduct].
+  string product_id = 1 [(required) = true];
+}
+
+// Parameter template for a public product.
+message GetFlavourTemplateResponse {
+  // Parameter template of the product.
+  // Absent if the product has no parameter template.
+  FlavourTemplate template = 1;
+}
+
+// Request to retrieve available product tag values.
+message GetAvailableProductTagsRequest {
+  // ID of the service. To get the service ID, use [ServiceService.List].
+  string service_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+
+  // Product tag names mapped to selected values.
+  // Only products matching all entries contribute available tag values.
+  // An empty map selects all products available under the service's availability rules.
+  map<string, string> selected_tags = 2;
+}
+
+// Product tags available for the requested service and selected filters.
+message GetAvailableProductTagsResponse {
+  // Tags and values present in matching public products.
+  // Tags with no available values are omitted.
+  repeated ProductTag available_product_tags = 1;
+}

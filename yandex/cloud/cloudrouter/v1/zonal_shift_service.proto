@@ -1,0 +1,127 @@
+syntax = "proto3";
+
+package yandex.cloud.cloudrouter.v1;
+
+import "google/api/annotations.proto";
+import "yandex/cloud/api/operation.proto";
+import "yandex/cloud/operation/operation.proto";
+import "yandex/cloud/validation.proto";
+
+option go_package = "github.com/yandex-cloud/go-genproto/yandex/cloud/cloudrouter/v1;cloudrouter";
+option java_package = "yandex.cloud.api.cloudrouter.v1";
+
+// Manages zonal shift for routing instances.
+service ZonalShiftService {
+  // Disables routing instances in the specified zone (turns zonal shift on).
+  rpc DisableRoutingInstances(RoutingInstanceZonalShiftRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "RoutingInstanceZonalShiftMetadata"
+      response: "google.protobuf.Empty"
+    };
+    option (google.api.http) = {
+      body: "*"
+      post: "/cloudrouter/v1/routingInstances:disable"
+    };
+  };
+
+  // Enables routing instances in the specified zone (turns zonal shift off).
+  rpc EnableRoutingInstances(RoutingInstanceZonalShiftRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "RoutingInstanceZonalShiftMetadata"
+      response: "google.protobuf.Empty"
+    };
+    option (google.api.http) = {
+      body: "*"
+      post: "/cloudrouter/v1/routingInstances:enable"
+    };
+  };
+
+  // Lists disabled routing instances (with zonal shift turned on).
+  rpc ListDisabledRoutingInstances(ListDisabledRoutingInstancesRequest) returns (ListDisabledRoutingInstancesResponse) {
+    option (google.api.http) = {
+      get: "/cloudrouter/v1/routingInstances:listDisabled"
+    };
+  };
+}
+
+message RoutingInstanceZonalShiftRequest {
+  // ID of the availability zone where the zonal shift is changed.
+  string zone_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+  oneof resource_ids {
+    // IDs of clouds whose routing instances are selected.
+    Ids cloud_ids = 2;
+
+    // IDs of folders whose routing instances are selected.
+    Ids folder_ids = 3;
+
+    // IDs of the routing instances to select.
+    Ids routing_instance_ids = 4;
+  }
+}
+
+message RoutingInstanceZonalShiftMetadata {
+  // ID of the availability zone where the zonal shift was changed.
+  string zone_id = 1;
+
+  // IDs of the routing instances updated by the operation.
+  Ids routing_instance_ids = 2;
+}
+
+message Ids {
+  // List of resource IDs.
+  repeated string ids = 1 [(size) = ">=1"];
+}
+
+message ListDisabledRoutingInstancesRequest {
+  // Maximum number of routing instances to scan per page.
+  int64 page_size = 1;
+
+  // Page token returned by the previous list request.
+  string page_token = 2;
+  oneof resource_ids {
+    // IDs of clouds to list disabled routing instances for.
+    Ids cloud_ids = 3;
+
+    // IDs of folders to list disabled routing instances for.
+    Ids folder_ids = 4;
+  }
+}
+
+message ListDisabledRoutingInstancesResponse {
+  // Zonal shift information for disabled routing instances.
+  repeated RoutingInstanceZonalShiftInfo routing_instance_info = 1;
+
+  // Token for the next page. If empty, there are no more pages.
+  string next_page_token = 2;
+}
+
+message RoutingInstanceZonalShiftInfo {
+  // ID of the availability zone where the routing instance is disabled.
+  string zone_id = 1;
+
+  // ID of the cloud that contains the routing instance.
+  string cloud_id = 2;
+
+  // ID of the folder that contains the routing instance.
+  string folder_id = 3;
+
+  // ID of the disabled routing instance.
+  string routing_instance_id = 4;
+
+  // Zonal shift mode for this routing instance and availability zone.
+  ZonalShiftMode shift_mode = 5;
+}
+
+enum ZonalShiftMode {
+  // The zonal shift mode is unspecified.
+  ZONAL_SHIFT_MODE_UNSPECIFIED = 0;
+
+  // A user enabled the zonal shift and can remove it.
+  ZONAL_SHIFT_MODE_SOFT = 1;
+
+  // A cloud support enabled the zonal shift. Can not be removed by a user.
+  ZONAL_SHIFT_MODE_HARD = 2;
+}
