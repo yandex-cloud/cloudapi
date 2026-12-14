@@ -552,7 +552,7 @@ message PostgresqlConfig17 {
   google.protobuf.DoubleValue random_page_cost = 71 [(value) = ">=0"];
 
   // Sets the maximum number of simultaneously running autovacuum worker processes.
-  google.protobuf.Int64Value autovacuum_max_workers = 72 [(value) = "1-32"];
+  google.protobuf.Int64Value autovacuum_max_workers = 72 [(value) = "1-128"];
 
   // Vacuum cost delay in milliseconds, for autovacuum.
   google.protobuf.Int64Value autovacuum_vacuum_cost_delay = 73 [(value) = "-1-100"];
@@ -778,10 +778,10 @@ message PostgresqlConfig17 {
   google.protobuf.BoolValue log_recovery_conflict_waits = 141;
 
   // Age at which VACUUM should trigger failsafe to avoid a wraparound outage.
-  google.protobuf.Int64Value vacuum_failsafe_age = 142 [(value) = "-1-2147483647"];
+  google.protobuf.Int64Value vacuum_failsafe_age = 142 [(value) = "0-2100000000"];
 
   // Multixact age at which VACUUM should trigger failsafe to avoid a wraparound outage.
-  google.protobuf.Int64Value vacuum_multixact_failsafe_age = 143 [(value) = "-1-2147483647"];
+  google.protobuf.Int64Value vacuum_multixact_failsafe_age = 143 [(value) = "0-2100000000"];
 
   // Controls whether pg_qualstats collects execution statistics for query predicates,
   // including filters and join conditions.

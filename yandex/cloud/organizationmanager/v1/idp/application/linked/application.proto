@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+package yandex.cloud.organizationmanager.v1.idp.application.linked;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/yandex-cloud/go-genproto/yandex/cloud/organizationmanager/v1/idp/application/linked;linked";
+option java_package = "yandex.cloud.api.organizationmanager.v1.idp.application.linked";
+
+// A Linked application resource.
+message Application {
+  // ID of the application.
+  string id = 1;
+
+  // Name of the application.
+  // The name is unique within the organization. 1-63 characters long.
+  string name = 2;
+
+  // ID of the organization that the application belongs to.
+  string organization_id = 3;
+
+  // Description of the application. 0-256 characters long.
+  string description = 4;
+
+  // Target URL opened when the user clicks the application.
+  string link = 5;
+
+  // Current status of the application.
+  Status status = 6;
+
+  // Resource labels as `` key:value `` pairs.
+  map<string, string> labels = 7;
+
+  // Creation timestamp.
+  google.protobuf.Timestamp created_at = 8;
+
+  // Modification timestamp.
+  google.protobuf.Timestamp updated_at = 9;
+
+  // Whether the application is visible to assigned users in the My Applications portal.
+  // Default value: false.
+  bool visible_in_my_apps = 10;
+
+  // Convenient name of the application.
+  string display_name = 11;
+}
+
+// Represents the status of an application.
+enum Status {
+  // The status is not specified.
+  STATUS_UNSPECIFIED = 0;
+
+  // The application is in the process of being created.
+  CREATING = 1;
+
+  // The application is active and operational.
+  ACTIVE = 2;
+
+  // The application is suspended.
+  SUSPENDED = 3;
+
+  // The application is in the process of being deleted.
+  DELETING = 4;
+}

@@ -4,19 +4,29 @@ services:
       - method: Get
       - method: List
       - method: Create
+        wait: false
       - method: Update
+        wait: false
       - method: Delete
         disabled: true
       - method: Start
+        wait: false
       - method: Stop
+        wait: false
       - method: AttachTargetGroup
+        wait: false
       - method: DetachTargetGroup
+        wait: false
       - method: GetTargetStates
       - method: AddListener
+        wait: false
       - method: RemoveListener
+        wait: false
       - method: ListOperations
       - method: DisableZones
+        wait: false
       - method: EnableZones
+        wait: false
 
   - name: TargetGroupService
     tools:

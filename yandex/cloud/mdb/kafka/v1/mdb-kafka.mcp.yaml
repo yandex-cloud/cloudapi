@@ -4,10 +4,12 @@ services:
       - method: Get
       - method: List
       - method: Create
+        wait: false
         input:
           - field: maintenance_window # Replaced by maintenance_windows (plural).
             disabled: true
       - method: Update
+        wait: false
         input:
           - field: maintenance_window # Replaced by maintenance_windows (plural).
             disabled: true
@@ -15,7 +17,9 @@ services:
         disabled: true
       - method: Move
       - method: Start
+        wait: false
       - method: Stop
+        wait: false
       - method: RescheduleMaintenance
       - method: ListLogs
       - method: StreamLogs

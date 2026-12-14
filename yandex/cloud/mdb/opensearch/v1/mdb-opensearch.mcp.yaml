@@ -9,19 +9,23 @@ services:
       - method: Get
       - method: List
       - method: Create
+        wait: false
         input:
           - field: maintenance_window # Replaced by maintenance_windows (plural).
             disabled: true
       - method: Update
+        wait: false
         input:
           - field: maintenance_window # Replaced by maintenance_windows (plural).
             disabled: true
       - method: Delete
         disabled: true
       - method: Backup
+        wait: false
       - method: DeleteBackup
         disabled: true
       - method: Restore
+        wait: false
         input:
           - field: maintenance_window # Replaced by maintenance_windows (plural).
             disabled: true
@@ -29,23 +33,31 @@ services:
       - method: ListBackups
       - method: Move
       - method: Start
+        wait: false
       - method: Stop
+        wait: false
       - method: ListLogs
       - method: StreamLogs
       - method: ListOperations
       - method: ListHosts
       - method: AddOpenSearchNodeGroup
+        wait: false
       - method: DeleteOpenSearchNodeGroup
         disabled: true
       - method: UpdateOpenSearchNodeGroup
+        wait: false
       - method: AddDashboardsNodeGroup
+        wait: false
       - method: DeleteDashboardsNodeGroup
         disabled: true
       - method: UpdateDashboardsNodeGroup
+        wait: false
       - method: GetAuthSettings
       - method: UpdateAuthSettings
       - method: RestartOpenSearch
+        wait: false
       - method: SwitchMaster
+        wait: false
       - method: ListAccessBindings
       - method: SetAccessBindings
         disabled: true

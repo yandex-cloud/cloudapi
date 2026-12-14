@@ -9,6 +9,7 @@ services:
       - method: ListBootImages
         description: Lists user-provided ISO boot images in a folder with their import states.
       - method: CreateBootImage
+        wait: false
         description: Imports a user-provided ISO from Object Storage as a BareMetal boot image.
       - method: UpdateBootImage
         description: Updates a boot image's name, description or annotations using a field mask.
@@ -104,21 +105,29 @@ services:
       - method: ListServers
         description: Lists existing BareMetal servers in a folder with their state, configuration, networking and rental settings.
       - method: CreateServer
+        wait: false
         description: Rents and provisions a physical BareMetal server with the specified configuration, placement, network and optional OS settings.
       - method: BatchCreateServers
+        wait: false
         description: Rents and provisions up to 100 physical BareMetal servers from individual creation requests in the same folder.
       - method: UpdateServer
+        wait: false
         description: Updates server metadata, network interfaces, automatic renewal or the next rental period using a field mask.
       - method: DeleteServer
         disabled: true
       - method: SkipQuarantineServer
         disabled: true
       - method: PowerOffServer
+        wait: false
       - method: PowerOnServer
+        wait: false
       - method: RebootServer
+        wait: false
       - method: ReinstallServer
+        wait: false
         description: Reinstalls the server OS with the specified image and storage layout, which can erase disk data.
       - method: RenewServerRental
+        wait: false
         description: Restores rental for a server quarantined solely because its rental expired and enables automatic renewal using the specified next rental period.
       - method: ListServerOperations
 

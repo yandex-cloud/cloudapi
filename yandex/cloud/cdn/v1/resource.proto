@@ -3,6 +3,7 @@ syntax = "proto3";
 package yandex.cloud.cdn.v1;
 
 import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
 
 option go_package = "github.com/yandex-cloud/go-genproto/yandex/cloud/cdn/v1;cdn";
 option java_package = "yandex.cloud.api.cdn.v1";
@@ -354,6 +355,14 @@ message ResourceOptions {
     string content = 3;
   }
 
+  message ImageResizerOption {
+    // Enables image processing. Setting this to false keeps the signing keys.
+    google.protobuf.BoolValue enabled = 1;
+
+    // Replaces the signing keys. Omit to keep them or supply an empty list to clear them.
+    ImageResizerSecrets secrets = 2;
+  }
+
   // Set up a cache status.
   BoolOption disable_cache = 1;
 
@@ -456,6 +465,14 @@ message ResourceOptions {
 
   // Configuration for serving a static HTTP response instead of fetching from origin.
   StaticResponseOption static_response = 27;
+
+  // Image processing settings for the resource. Enabling image processing requires origin shielding.
+  ImageResizerOption image_resizer = 28;
+}
+
+message ImageResizerSecrets {
+  // Up to four signing keys of at most 256 bytes each.
+  repeated string values = 1;
 }
 
 // A set of the personal SSL certificate parameters.

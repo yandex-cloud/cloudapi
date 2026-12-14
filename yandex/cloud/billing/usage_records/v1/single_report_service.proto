@@ -1,0 +1,197 @@
+syntax = "proto3";
+
+package yandex.cloud.billing.usage_records.v1;
+
+import "google/protobuf/timestamp.proto";
+import "yandex/cloud/api/operation.proto";
+import "yandex/cloud/billing/usage_records/v1/billing_types.proto";
+import "yandex/cloud/operation/operation.proto";
+import "yandex/cloud/validation.proto";
+
+option go_package = "github.com/yandex-cloud/go-genproto/yandex/cloud/billing/usage_records/v1;usageRecords";
+option java_package = "yandex.cloud.api.billing.usage_records.v1";
+
+// Creates downloadable, one-time usage reports.
+service SingleReportService {
+  // Generates a report for the requested period, using the selected format, aggregation and filters.
+  // Requires the billing.accounts.getReport permission on the billing account.
+  // Use [OperationService.Get](https://yandex.cloud/en/docs/api-design-guide/concepts/operation)
+  // to retrieve the finished report.
+  // (-- api-linter: yc::1702::method-no-resource=disabled --)
+  rpc ExportSingleReport(ExportSingleReportRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "ExportSingleReportMetadata"
+      response: "ExportSingleReportResponse"
+    };
+  };
+
+  // Generates a detailed usage report in PDF format for a billing account and date range.
+  // Requires the billing.accounts.getReport permission on the billing account.
+  // Use [OperationService.Get](https://yandex.cloud/en/docs/api-design-guide/concepts/operation)
+  // to retrieve the finished report.
+  rpc GetDetailedPDF(PdfReportRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "PdfReportMetadata"
+      response: "PdfReportLinkResponse"
+    };
+  };
+}
+
+// ExportSingleReportRequest contains parameters for report generation
+message ExportSingleReportRequest {
+  // Billing account ID (required)
+  string billing_account_id = 1 [(required) = true];
+
+  // The begin of consumption period. Is rounded up to days (required)
+  google.protobuf.Timestamp start_date = 2 [(required) = true];
+
+  // End of the consumption period, rounded up to a day.
+  google.protobuf.Timestamp end_date = 3 [(required) = true];
+
+  // If true, include subaccounts data in the exported consumption report
+  bool include_subaccounts = 4;
+
+  // The type of report to generate.
+  // If not specified, a full report without resources (EXPORT_REPORT_TYPE_FULL_WITHOUT_RESOURCES) is generated
+  ExportReportType report_type = 5;
+
+  // The output format of the report file (CSV or XLSX).
+  // If not specified, CSV (EXPORT_FORMAT_TYPE_CSV) is used
+  ExportFormatType format = 6;
+
+  // Optional. List of cloud IDs to filter the data.
+  // If specified, only usage data from these clouds will be included in the report.
+  // If omitted, data from all clouds available to the billing account will be included.
+  // The filter is applied with OR logic (results include data matching any of the specified cloud IDs).
+  repeated string cloud_ids = 7 [(size) = "<=100"];
+
+  // Optional. List of folder IDs to filter the data.
+  // If specified, only usage data from these folders will be included in the report.
+  // If omitted, data from all folders available to the billing account will be included.
+  // The filter is applied with OR logic (results include data matching any of the specified folder IDs).
+  repeated string folder_ids = 8 [(size) = "<=100"];
+
+  // Optional. List of service IDs to filter the data.
+  // If specified, only usage data from these services will be included.
+  // If omitted, data from all services used by the billing account will be included.
+  // The filter is applied with OR logic (results include data matching any of the specified service IDs).
+  repeated string service_ids = 9 [(size) = "<=100"];
+
+  // Optional. List of SKU (Stock Keeping Unit) IDs to filter the data.
+  // If specified, only usage data from these specific SKUs will be included.
+  // If omitted, data from all SKUs used by the billing account will be included.
+  // The filter is applied with OR logic (results include data matching any of the specified SKU IDs).
+  repeated string sku_ids = 10 [(size) = "<=1000"];
+
+  // Optional. List of resource IDs to filter the data.
+  // If specified, only usage data from these specific resources will be included.
+  // If omitted, data from all resources used by the billing account will be included.
+  // The filter is applied with OR logic (results include data matching any of the specified resource IDs).
+  repeated string resource_ids = 11 [(size) = "<=1000"];
+
+  // Optional. List of service instance IDs to filter the data.
+  // If specified, only usage data from these specific service instances will be included.
+  // If omitted, data from all service instances used by the billing account will be included.
+  // The filter is applied with OR logic (results include data matching any of the specified service instance IDs).
+  repeated string service_instance_ids = 12 [(size) = "<=1000"];
+
+  // Optional. Filter by labels: key is label key, value is list of label values to match.
+  // The filter logic is (value1 OR value2 OR ...) for each key, and between different keys
+  // depends on `labels_or_filter_logic`.
+  map<string, LabelList> labels = 13;
+
+  // Optional. Controls the logic for combining different label filters.
+  // When false (default): AND logic between different label keys.
+  // When true: OR logic between different label keys.
+  // Within each label key, multiple values are always combined with OR logic.
+  bool labels_or_filter_logic = 14;
+
+  // Optional. List of billing account IDs to filter the data.
+  // Has effect only when `include_subaccounts` is true: it narrows down which subaccounts
+  // of the billing account are included in the report (and in the adjustments summary).
+  // If omitted while `include_subaccounts` is true, data from all subaccounts is included.
+  // Has no effect when `include_subaccounts` is false.
+  repeated string billing_account_ids = 15 [(size) = "<=100"];
+}
+
+// ExportSingleReportMetadata is the operation metadata for generating report operation
+message ExportSingleReportMetadata {
+  string billing_account_id = 1; // Billing account ID
+  ExportReportType report_type = 2; // The type of the generated report
+  ExportFormatType format = 3; // The output format of the generated report
+}
+
+// ExportSingleReportResponse contains the link of report generation after completion
+message ExportSingleReportResponse {
+  // The url to the report
+  string url = 1;
+}
+
+// ExportReportType defines the type of the generated report.
+enum ExportReportType {
+  // Report type is not specified; treated as EXPORT_REPORT_TYPE_FULL_WITHOUT_RESOURCES
+  EXPORT_REPORT_TYPE_UNSPECIFIED = 0;
+
+  // Full row-by-row export including per-resource rows
+  EXPORT_REPORT_TYPE_FULL_WITH_RESOURCES = 1;
+
+  // Full row-by-row export without per-resource rows
+  EXPORT_REPORT_TYPE_FULL_WITHOUT_RESOURCES = 2;
+
+  // Aggregated export: one row per billing account
+  EXPORT_REPORT_TYPE_AGGREGATED_BY_BA = 3;
+
+  // Aggregated export: one row per billing account and cloud
+  EXPORT_REPORT_TYPE_AGGREGATED_BY_CLOUD = 4;
+
+  // Aggregated export: one row per billing account and folder
+  EXPORT_REPORT_TYPE_AGGREGATED_BY_FOLDER = 5;
+
+  // Aggregated export: one row per billing account and service
+  EXPORT_REPORT_TYPE_AGGREGATED_BY_SERVICE = 6;
+
+  // Aggregated export: one row per billing account and SKU
+  EXPORT_REPORT_TYPE_AGGREGATED_BY_SKU = 7;
+
+  // Detailed export without labels: one row per billing account, date, cloud, folder and SKU
+  EXPORT_REPORT_TYPE_DETAILED_BY_SKU = 8;
+
+  // Detailed export without labels: one row per billing account, date, cloud, folder, SKU and resource
+  EXPORT_REPORT_TYPE_DETAILED_BY_RESOURCE = 9;
+}
+
+// ExportFormatType defines the output file format of the generated report.
+enum ExportFormatType {
+  // Format is not specified; treated as EXPORT_FORMAT_TYPE_CSV
+  EXPORT_FORMAT_TYPE_UNSPECIFIED = 0;
+
+  // Comma-separated values (CSV) file
+  EXPORT_FORMAT_TYPE_CSV = 1;
+
+  // Office Open XML spreadsheet (XLSX) file
+  EXPORT_FORMAT_TYPE_XLSX = 2;
+}
+
+// PdfReportRequest contain fields for generating PDF report
+message PdfReportRequest {
+  // Billing account ID (required)
+  string billing_account_id = 1 [(required) = true];
+
+  // The begin of consumption period. Is rounded up to days (required)
+  google.protobuf.Timestamp start_date = 2 [(required) = true];
+
+  // The end of consumption period. Is rounded up to days (required)
+  google.protobuf.Timestamp end_date = 3 [(required) = true];
+}
+
+// PDFReportMetadata is the operation metadata for generating PDF report operation
+message PdfReportMetadata {
+  // Billing account ID
+  string billing_account_id = 1 [(required) = true];
+}
+
+// PdfReportLinkResponse contains the link to download the PDF report after generation
+message PdfReportLinkResponse {
+  // The url to the report
+  string url = 1;
+}

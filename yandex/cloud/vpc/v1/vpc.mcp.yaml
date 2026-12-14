@@ -38,8 +38,11 @@ services:
       - method: Get
       - method: List
       - method: Create
+        wait: false
       - method: Update
+        wait: false
       - method: Delete
+        wait: false
       - method: ListOperations
 
   - name: RouteTableService
@@ -77,4 +80,5 @@ services:
       - method: ListOperations
       - method: Move
       - method: Relocate
+        wait: false
       - method: ListUsedAddresses

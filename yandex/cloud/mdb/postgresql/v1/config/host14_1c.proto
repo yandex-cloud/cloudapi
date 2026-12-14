@@ -105,6 +105,9 @@ message PostgresqlHostConfig14_1C {
     // Provides diagnostic information for developers.
     LOG_LEVEL_DEBUG1 = 5;
 
+    // Reports information implicitly requested by the user.
+    LOG_LEVEL_INFO = 12;
+
     // Reports information of interest to database administrators.
     LOG_LEVEL_LOG = 6;
 

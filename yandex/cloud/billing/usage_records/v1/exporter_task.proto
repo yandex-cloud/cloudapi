@@ -1,0 +1,123 @@
+syntax = "proto3";
+
+package yandex.cloud.billing.usage_records.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/yandex-cloud/go-genproto/yandex/cloud/billing/usage_records/v1;usageRecords";
+option java_package = "yandex.cloud.api.billing.usage_records.v1";
+
+// ExporterTask represents an async task that periodically exports consumption reports to S3 in CSV format.
+message ExporterTask {
+  // The unique id of exporter task
+  string id = 1;
+
+  // Id of billing account, for that exporter task is created
+  string billing_account_id = 2;
+
+  // Current exporter task state
+  ExporterTaskState state = 3;
+
+  // Human-readable fail reason of exporter task.
+  // Is returned, if exporter-task is in `failed` state
+  string fail_reason = 4;
+
+  // The time, when exporter task failed with provided fail reason.
+  // Is returned, if exporter-task is in `failed` state.
+  google.protobuf.Timestamp failed_at = 5;
+
+  // The type of exporter task.
+  ExporterTaskType type = 6;
+
+  // The list of parameters, that are using to run exporter-task.
+  ExporterTaskParameters parameters = 7;
+
+  // The subject id, that calls exporter-task creation.
+  string created_by = 8;
+
+  // The time of exporter task creation.
+  google.protobuf.Timestamp created_at = 9;
+
+  // The time of last exporter task update.
+  google.protobuf.Timestamp updated_at = 10;
+}
+
+// ExporterTaskParameters contains parameters, that are using to run exporter-task
+message ExporterTaskParameters {
+  reserved 7;
+
+  // The name of S3 bucket where usage records will be exported
+  string bucket = 1;
+
+  // The path prefix within the bucket for organizing exported files
+  string prefix = 2;
+
+  // Locale for the exported data (`en` or `ru`)
+  string locale = 3;
+
+  // If true, result consumption report is aggregated by resources
+  bool include_resources = 4;
+
+  // If true, include subaccounts data in the exported consumption report
+  bool include_subaccounts = 9;
+
+  // ID of the cloud that owns the export bucket, when it is linked to the billing account.
+  string cloud_id = 5;
+
+  // ID of the folder that contains the export bucket, when its cloud is linked to the billing account.
+  string folder_id = 6;
+
+  // ID of the service account used to upload reports to Object Storage.
+  optional string client_service_account = 8;
+}
+
+// ExporterTaskState represents the state of exporter task
+enum ExporterTaskState {
+  // unknown exporter task state
+  EXPORTER_TASK_STATE_UNSPECIFIED = 0;
+
+  // task is active
+  ACTIVE = 1;
+
+  // task failed by some reason
+  FAILED = 2;
+
+  // task is going to be deleted soon
+  DELETING = 3;
+
+  // task is deleted and is not run anymore
+  DELETED = 4;
+}
+
+// ExporterTaskType represents the type of exporter task.
+enum ExporterTaskType {
+  // unknown exporter task type
+  EXPORTER_TASK_TYPE_UNSPECIFIED = 0;
+
+  // export to s3
+  S3 = 1;
+}
+
+// ExporterTaskListOrderingField represents the field for ordering
+enum ExporterTaskListOrderingField {
+  // Sorts tasks by ID in the requested direction, ascending by default.
+  EXPORTER_TASK_LIST_ORDERING_FIELD_UNSPECIFIED = 0;
+
+  // ordering by bucket
+  EXPORTER_TASK_LIST_ORDERING_FIELD_BUCKET = 1;
+
+  // ordering by include_resources
+  EXPORTER_TASK_LIST_ORDERING_FIELD_INCLUDE_RESOURCES = 2;
+
+  // ordering by state
+  EXPORTER_TASK_LIST_ORDERING_FIELD_STATE = 3;
+
+  // ordering by created_at
+  EXPORTER_TASK_LIST_ORDERING_FIELD_CREATED_AT = 4;
+
+  // ordering by updated_at
+  EXPORTER_TASK_LIST_ORDERING_FIELD_UPDATED_AT = 5;
+
+  // ordering by include_subaccounts
+  EXPORTER_TASK_LIST_ORDERING_FIELD_INCLUDE_SUBACCOUNTS = 6;
+}

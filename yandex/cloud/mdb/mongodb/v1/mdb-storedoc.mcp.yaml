@@ -165,6 +165,7 @@ services:
       - method: RestartHosts
         wait: false
       - method: StepdownHosts
+        wait: false
       - method: ListAccessBindings
       - method: SetAccessBindings
         disabled: true

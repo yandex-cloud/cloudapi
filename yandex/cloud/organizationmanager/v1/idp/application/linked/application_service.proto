@@ -1,0 +1,421 @@
+syntax = "proto3";
+
+package yandex.cloud.organizationmanager.v1.idp.application.linked;
+
+import "google/api/annotations.proto";
+import "google/protobuf/field_mask.proto";
+import "yandex/cloud/access/access.proto";
+import "yandex/cloud/api/operation.proto";
+import "yandex/cloud/operation/operation.proto";
+import "yandex/cloud/organizationmanager/v1/idp/application/linked/application.proto";
+import "yandex/cloud/validation.proto";
+
+option go_package = "github.com/yandex-cloud/go-genproto/yandex/cloud/organizationmanager/v1/idp/application/linked;linked";
+option java_package = "yandex.cloud.api.organizationmanager.v1.idp.application.linked";
+
+// A set of methods for managing Linked application.
+service ApplicationService {
+  // Returns the specified Linked application resource.
+  // To get the list of available Linked applications, make a [List] request.
+  rpc Get(GetApplicationRequest) returns (Application) {
+    option (google.api.http) = {
+      get: "/organization-manager/v1/idp/application/linked/applications/{application_id}"
+    };
+  };
+
+  // Retrieves the list of Linked applications in the specified organization.
+  rpc List(ListApplicationsRequest) returns (ListApplicationsResponse) {
+    option (google.api.http) = {
+      get: "/organization-manager/v1/idp/application/linked/applications"
+    };
+  };
+
+  // Creates a Linked application in the specified organization.
+  rpc Create(CreateApplicationRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "CreateApplicationMetadata"
+      response: "Application"
+    };
+    option (google.api.http) = {
+      body: "*"
+      post: "/organization-manager/v1/idp/application/linked/applications"
+    };
+  };
+
+  // Updates the specified Linked application.
+  rpc Update(UpdateApplicationRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "UpdateApplicationMetadata"
+      response: "Application"
+    };
+    option (google.api.http) = {
+      body: "*"
+      patch: "/organization-manager/v1/idp/application/linked/applications/{application_id}"
+    };
+  };
+
+  // Sets status to SUSPENDED for the specified Linked application.
+  rpc Suspend(SuspendApplicationRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "SuspendApplicationMetadata"
+      response: "Application"
+    };
+    option (google.api.http) = {
+      body: "*"
+      post: "/organization-manager/v1/idp/application/linked/applications/{application_id}:suspend"
+    };
+  };
+
+  // Sets status to ACTIVE for the specified Linked application.
+  rpc Reactivate(ReactivateApplicationRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "ReactivateApplicationMetadata"
+      response: "Application"
+    };
+    option (google.api.http) = {
+      body: "*"
+      post: "/organization-manager/v1/idp/application/linked/applications/{application_id}:reactivate"
+    };
+  };
+
+  // Deletes the specified Linked application.
+  rpc Delete(DeleteApplicationRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "DeleteApplicationMetadata"
+      response: "google.protobuf.Empty"
+    };
+    option (google.api.http) = {
+      delete: "/organization-manager/v1/idp/application/linked/applications/{application_id}"
+    };
+  };
+
+  // Lists access bindings for the specified Linked application.
+  rpc ListAccessBindings(access.ListAccessBindingsRequest) returns (access.ListAccessBindingsResponse) {
+    option (google.api.http) = {
+      get: "/organization-manager/v1/idp/application/linked/applications/{resource_id}:listAccessBindings"
+    };
+  };
+
+  // Sets access bindings for the specified Linked application.
+  rpc SetAccessBindings(access.SetAccessBindingsRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "access.SetAccessBindingsMetadata"
+      response: "access.AccessBindingsOperationResult"
+    };
+    option (google.api.http) = {
+      body: "*"
+      post: "/organization-manager/v1/idp/application/linked/applications/{resource_id}:setAccessBindings"
+    };
+  };
+
+  // Updates access bindings for the specified Linked application.
+  rpc UpdateAccessBindings(access.UpdateAccessBindingsRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "access.UpdateAccessBindingsMetadata"
+      response: "access.AccessBindingsOperationResult"
+    };
+    option (google.api.http) = {
+      body: "*"
+      patch: "/organization-manager/v1/idp/application/linked/applications/{resource_id}:updateAccessBindings"
+    };
+  };
+
+  // Lists assignments for the specified Linked application.
+  rpc ListAssignments(ListAssignmentsRequest) returns (ListAssignmentsResponse) {
+    option (google.api.http) = {
+      get: "/organization-manager/v1/idp/application/linked/applications/{application_id}:listAssignments"
+    };
+  };
+
+  // Updates assignments for the specified Linked application.
+  rpc UpdateAssignments(UpdateAssignmentsRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "UpdateAssignmentsMetadata"
+      response: "UpdateAssignmentsResponse"
+    };
+    option (google.api.http) = {
+      body: "*"
+      patch: "/organization-manager/v1/idp/application/linked/applications/{application_id}:updateAssignments"
+    };
+  };
+}
+
+// Request to get a Linked application.
+message GetApplicationRequest {
+  // ID of the Linked application to return.
+  // To get the Linked application ID, make a [ApplicationService.List] request.
+  string application_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+}
+
+// Request to list Linked applications.
+message ListApplicationsRequest {
+  // ID of the organization to list Linked applications in.
+  string organization_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+
+  // The maximum number of results per page to return.
+  // If the number of available results is larger than [page_size],
+  // the service returns a [ListApplicationsResponse.next_page_token]
+  // that can be used to get the next page of results in subsequent list requests.
+  // Default value: 100.
+  int64 page_size = 2 [(value) = "0-1000"];
+
+  // Page token. To get the next page of results, set [page_token]
+  // to the [ListApplicationsResponse.next_page_token]
+  // returned by a previous list request.
+  string page_token = 3 [(length) = "<=2000"];
+
+  // A filter expression that filters resources listed in the response.
+  string filter = 4 [(length) = "<=1000"];
+}
+
+// Response message for [ApplicationService.List].
+message ListApplicationsResponse {
+  // List of Linked applications.
+  repeated Application applications = 1;
+
+  // This token allows you to get the next page of results for list requests.
+  // If the number of results is larger than [ListApplicationsRequest.page_size],
+  // use the [next_page_token] as the value for the [ListApplicationsRequest.page_token]
+  // query parameter in the next list request.
+  string next_page_token = 2;
+}
+
+// Request to create a Linked application.
+message CreateApplicationRequest {
+  // Name of the Linked application.
+  // The name must be unique within the organization.
+  string name = 1 [
+    (length) = "<=100",
+    (pattern) = "[a-z]([-a-z0-9]{0,61}[a-z0-9])?",
+    (required) = true
+  ];
+
+  // ID of the organization to create a Linked application in.
+  string organization_id = 2 [
+    (length) = "<=50",
+    (required) = true
+  ];
+
+  // Description of the Linked application.
+  string description = 3 [(length) = "<=256"];
+
+  // Target URL opened when the user clicks the application.
+  string link = 4 [
+    (length) = "<=8000",
+    (required) = true
+  ];
+
+  // Resource labels as key:value pairs.
+  map<string, string> labels = 5 [
+    (length) = "<=63",
+    (map_key) = {
+      length: "1-63"
+      pattern: "[a-z][-_0-9a-z]*"
+    },
+    (pattern) = "[-_0-9a-z]*",
+    (size) = "<=64"
+  ];
+
+  // Whether the application is visible to assigned users in the My Applications portal.
+  // Default value: false.
+  bool visible_in_my_apps = 6;
+
+  // Convenient name of the application.
+  string display_name = 7 [(length) = "<=256"];
+}
+
+// Metadata for the [ApplicationService.Create] operation.
+message CreateApplicationMetadata {
+  // ID of the Linked application that is being created.
+  string application_id = 1;
+}
+
+// Request to update a Linked application.
+message UpdateApplicationRequest {
+  // ID of the Linked application to update.
+  // To get the Linked application ID, make a [ApplicationService.List] request.
+  string application_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+
+  // Field mask that specifies which fields of the Linked application are going to be updated.
+  google.protobuf.FieldMask update_mask = 2;
+
+  // Name of the Linked application.
+  // The name must be unique within the organization.
+  string name = 3 [(pattern) = "|[a-z]([-a-z0-9]{0,61}[a-z0-9])?"];
+
+  // Description of the Linked application.
+  string description = 4 [(length) = "<=256"];
+
+  // Target URL opened when the user clicks the application.
+  string link = 5 [(length) = "<=8000"];
+
+  // Resource labels as key:value pairs.
+  map<string, string> labels = 6 [
+    (length) = "<=63",
+    (map_key) = {
+      length: "1-63"
+      pattern: "[a-z][-_0-9a-z]*"
+    },
+    (pattern) = "[-_0-9a-z]*",
+    (size) = "<=64"
+  ];
+
+  // Whether the application is visible to assigned users in the My Applications portal.
+  // Default value: false.
+  bool visible_in_my_apps = 7;
+
+  // Convenient name of the application.
+  string display_name = 8 [(length) = "<=256"];
+}
+
+// Metadata for the [ApplicationService.Update] operation.
+message UpdateApplicationMetadata {
+  // ID of the Linked application that is being updated.
+  string application_id = 1;
+}
+
+// Request to suspend a Linked application.
+message SuspendApplicationRequest {
+  // ID of the Linked application to suspend.
+  // To get the Linked application ID, make a [ApplicationService.List] request.
+  string application_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+}
+
+// Metadata for the [ApplicationService.Suspend] operation.
+message SuspendApplicationMetadata {
+  // ID of the Linked application that is being suspended.
+  string application_id = 1;
+}
+
+// Request to reactivate a Linked application.
+message ReactivateApplicationRequest {
+  // ID of the Linked application to reactivate.
+  // To get the Linked application ID, make a [ApplicationService.List] request.
+  string application_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+}
+
+// Metadata for the [ApplicationService.Reactivate] operation.
+message ReactivateApplicationMetadata {
+  // ID of the Linked application that is being reactivated.
+  string application_id = 1;
+}
+
+// Request to delete a Linked application.
+message DeleteApplicationRequest {
+  // ID of the Linked application to delete.
+  // To get the Linked application ID, make a [ApplicationService.List] request.
+  string application_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+}
+
+// Metadata for the [ApplicationService.Delete] operation.
+message DeleteApplicationMetadata {
+  // ID of the Linked application that is being deleted.
+  string application_id = 1;
+}
+
+// An assignment for the Linked application
+message Assignment {
+  // ID of the subject to be assigned to the Linked application.
+  // Supported subject categories: UserAccount, ServiceAccount, Group, MetaGroup, PublicGroup.
+  string subject_id = 1 [
+    (length) = "<=100",
+    (required) = true
+  ];
+}
+
+// The action within assignment delta that is being performed on an assignment
+enum AssignmentAction {
+  // Action unspecified
+  ASSIGNMENT_ACTION_UNSPECIFIED = 0;
+
+  // Add action
+  ADD = 1;
+
+  // Remove action
+  REMOVE = 2;
+}
+
+// A delta of the assignment
+message AssignmentDelta {
+  // The action that is being performed on an assignment.
+  AssignmentAction action = 1 [(required) = true];
+
+  // An assignment for the Linked application.
+  Assignment assignment = 2 [(required) = true];
+}
+
+// Response message of the operation for the [ApplicationService.UpdateAssignments].
+message UpdateAssignmentsResponse {
+  // List of applied assignment deltas on the Linked application
+  repeated AssignmentDelta assignment_deltas = 1;
+}
+
+// Request to list assignments for a Linked application.
+message ListAssignmentsRequest {
+  // ID of the Linked application to list assignments for.
+  // To get the Linked application ID, make a [ApplicationService.List] request.
+  string application_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+
+  // The maximum number of results per page to return.
+  // If the number of available results is larger than [page_size],
+  // the service returns a [ListAssignmentsResponse.next_page_token]
+  // that can be used to get the next page of results in subsequent list requests.
+  int64 page_size = 2 [(value) = "0-1000"];
+
+  // Page token. To get the next page of results, set [page_token]
+  // to the [ListAssignmentsResponse.next_page_token]
+  // returned by a previous list request.
+  string page_token = 3 [(length) = "<=2000"];
+}
+
+// Response message for [ApplicationService.ListAssignments].
+message ListAssignmentsResponse {
+  // List of assignments.
+  repeated Assignment assignments = 1;
+
+  // This token allows you to get the next page of results for list requests.
+  // If the number of results is larger than [ListAssignmentsRequest.page_size],
+  // use the [next_page_token] as the value for the [ListAssignmentsRequest.page_token]
+  // query parameter in the next list request.
+  string next_page_token = 2;
+}
+
+// Request to update assignments for specified Linked application.
+message UpdateAssignmentsRequest {
+  // ID of the Linked application to update.
+  // To get the Linked application ID, make a [ApplicationService.List] request.
+  string application_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+
+  // List of assignment deltas to be applied on the Linked application. Duplicates or invalid assignments are ignored.
+  repeated AssignmentDelta assignment_deltas = 2 [(size) = "1-1000"];
+}
+
+// Metadata for the [ApplicationService.UpdateAssignments] operation.
+message UpdateAssignmentsMetadata {
+  // ID of the Linked application that is being updated.
+  string application_id = 1;
+}

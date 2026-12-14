@@ -228,6 +228,16 @@ message CreateApplicationRequest {
     (pattern) = "[-_0-9a-z]*",
     (size) = "<=64"
   ];
+
+  // Whether the application is visible to assigned users in the My Applications portal.
+  // Default value: false.
+  bool visible_in_my_apps = 7;
+
+  // Optional URL used by SP to redirect the user to after successful authentication.
+  string target_link_uri = 8 [(length) = "<=8000"];
+
+  // Convenient name of the application.
+  string display_name = 9 [(length) = "<=256"];
 }
 
 // Metadata for the [ApplicationService.Create] operation.
@@ -271,6 +281,16 @@ message UpdateApplicationRequest {
     (pattern) = "[-_0-9a-z]*",
     (size) = "<=64"
   ];
+
+  // Whether the application is visible to assigned users in the My Applications portal.
+  // Default value: false.
+  bool visible_in_my_apps = 8;
+
+  // Optional URL used by SP to redirect the user to after successful authentication.
+  string target_link_uri = 9 [(length) = "<=8000"];
+
+  // Convenient name of the application.
+  string display_name = 10 [(length) = "<=256"];
 }
 
 // Metadata for the [ApplicationService.Update] operation.

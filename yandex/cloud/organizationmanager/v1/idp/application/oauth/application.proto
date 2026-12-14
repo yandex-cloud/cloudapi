@@ -40,6 +40,16 @@ message Application {
 
   // Modification timestamp.
   google.protobuf.Timestamp updated_at = 10;
+
+  // Whether the application is visible to assigned users in the My Applications portal.
+  // Default value: false.
+  bool visible_in_my_apps = 11;
+
+  // Optional URL used by SP to redirect the user to after successful authentication.
+  string target_link_uri = 12;
+
+  // Convenient name of the application.
+  string display_name = 13;
 }
 
 // Represents the status of an application.

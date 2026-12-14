@@ -15,7 +15,8 @@ message StringDecimal {
 // Enum for time period grouping options used to control the granularity of time-based data aggregation.
 // This determines how the time series data is grouped in responses (e.g., daily, monthly reports).
 enum TimeGrouping {
-  TIME_GROUPING_UNSPECIFIED = 0; // Default unspecified value. Typically treated as DAY.
+  // Default unspecified value. Typically treated as DAY.
+  TIME_GROUPING_UNSPECIFIED = 0;
 
   // Group reports by day.
   DAY = 1;
@@ -35,9 +36,30 @@ enum TimeGrouping {
 
 // Enum for supported currency codes used in billing and financial reports.
 enum Currency {
-  CURRENCY_UNSPECIFIED = 0; // Unspecified or unknown currency.
-  RUB = 1; // Russian Ruble
-  USD = 2; // US Dollar
-  KZT = 3; // Kazakhstani Tenge
-  EUR = 4; // Euro
+  // Unspecified or unknown currency.
+  CURRENCY_UNSPECIFIED = 0;
+
+  // Russian Ruble
+  RUB = 1;
+
+  // US Dollar
+  USD = 2;
+
+  // Kazakhstani Tenge
+  KZT = 3;
+
+  // Euro
+  EUR = 4;
+}
+
+// Enum for supported ordering modes
+enum OrderingMode {
+  // Unspecified ordering mode.
+  ORDERING_MODE_UNSPECIFIED = 0;
+
+  // ascending order
+  ORDERING_MODE_ASC = 1;
+
+  // descending order
+  ORDERING_MODE_DESC = 2;
 }

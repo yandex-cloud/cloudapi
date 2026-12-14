@@ -40,6 +40,7 @@ services:
       - method: Get
       - method: List
       - method: Create
+        wait: false
       - method: Update
       - method: Delete
         disabled: true

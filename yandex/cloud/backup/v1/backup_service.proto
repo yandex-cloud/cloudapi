@@ -43,6 +43,19 @@ service BackupService {
     };
   };
 
+  // Creates export tasks for all disks in the backup.
+  // The returned operation completes when the disk export operations have been created.
+  rpc CreateExport(CreateExportRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "CreateExportMetadata"
+      response: "CreateExportResponse"
+    };
+    option (google.api.http) = {
+      body: "*"
+      post: "/backup/v1/backups/{backup_id}:createExport"
+    };
+  };
+
   // Start recovery process of specified backup to specific Compute Cloud instance.
   // For details, see [Restoring a VM from a backup](/docs/backup/operations/backup-vm/recover).
   rpc StartRecovery(StartRecoveryRequest) returns (operation.Operation) {
@@ -196,6 +209,47 @@ message GetBackupRequest {
 
   // Folder ID.
   string folder_id = 2 [(required) = true];
+}
+
+message CreateExportRequest {
+  // Folder ID of the backup.
+  string folder_id = 1 [(required) = true];
+
+  // ID of the backup to export.
+  string backup_id = 2 [(required) = true];
+
+  // Destination settings for the exported disk images.
+  ExportSettings settings = 3 [(required) = true];
+}
+
+message ExportSettings {
+  // Object Storage bucket receiving the exported RAW disk images.
+  // The bucket must belong to the same cloud as the backup.
+  string bucket = 1 [
+    (length) = "<=63",
+    (required) = true
+  ];
+
+  // Object key prefix for exported disk images.
+  string prefix = 2 [(length) = "<=900"];
+}
+
+message CreateExportMetadata {
+  // ID of the backup being exported.
+  string backup_id = 1;
+}
+
+message CreateExportResponse {
+  message DiskExport {
+    // ID of the disk being exported.
+    string disk_id = 1;
+
+    // ID of the operation tracking the disk export to completion.
+    string operation_id = 2;
+  }
+
+  // Export operations for the disks in the backup.
+  repeated DiskExport exports = 1;
 }
 
 message StartRecoveryRequest {

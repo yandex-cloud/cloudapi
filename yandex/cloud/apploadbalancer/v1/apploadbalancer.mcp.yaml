@@ -4,21 +4,33 @@ services:
       - method: Get
       - method: List
       - method: Create
+        wait: false
       - method: Update
+        wait: false
       - method: Delete
         disabled: true
       - method: Start
+        wait: false
       - method: Stop
+        wait: false
       - method: AddListener
+        wait: false
       - method: RemoveListener
+        wait: false
       - method: UpdateListener
+        wait: false
       - method: AddSniMatch
+        wait: false
       - method: UpdateSniMatch
+        wait: false
       - method: RemoveSniMatch
+        wait: false
       - method: GetTargetStates
       - method: ListOperations
       - method: DisableZones
+        wait: false
       - method: EnableZones
+        wait: false
 
   - name: TargetGroupService
     tools:

@@ -11,32 +11,41 @@ services:
       - method: Get
       - method: List
       - method: Create
+        wait: false
         input:
           - field: maintenance_window # Deprecated in favor of maintenance_windows (plural).
             disabled: true
       - method: Update
+        wait: false
         input:
           - field: maintenance_window # Deprecated in favor of maintenance_windows (plural).
             disabled: true
       - method: Delete
         disabled: true
       - method: Start
+        wait: false
       - method: Stop
+        wait: false
       - method: Move
       - method: Backup
+        wait: false
       - method: Restore
+        wait: false
         input:
           - field: maintenance_window # Deprecated in favor of maintenance_windows (plural).
             disabled: true
       - method: RescheduleMaintenance
       - method: StartFailover
+        wait: false
       - method: ListLogs
       - method: StreamLogs
       - method: ListOperations
       - method: ListBackups
       - method: ListHosts
       - method: AddHosts
+        wait: false
       - method: UpdateHosts
+        wait: false
       - method: DeleteHosts
         disabled: true
       - method: ListAccessBindings
@@ -49,6 +58,7 @@ services:
       - method: Get
       - method: List
       - method: Create
+        wait: false
       - method: Delete
         disabled: true
 

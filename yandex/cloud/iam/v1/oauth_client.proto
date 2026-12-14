@@ -49,6 +49,9 @@ message OAuthClient {
 
   // Whether PKCE (Proof Key for Code Exchange) is required for the oauth client during the authorization code flow.
   bool pkce_required = 8;
+
+  // URI where third-party initiated login requests are sent to the oauth client.
+  string initiate_login_uri = 11;
 }
 
 // Profile defines a set of allowed settings that can be applied to an OAuthClient

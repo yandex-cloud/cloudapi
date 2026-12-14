@@ -189,6 +189,9 @@ message CreateOAuthClientRequest {
 
   // Whether PKCE (Proof Key for Code Exchange) is required for the oauth client during the authorization code flow.
   bool pkce_required = 6;
+
+  // URI where third-party initiated login requests are sent to the oauth client.
+  string initiate_login_uri = 9 [(length) = "<=1000"];
 }
 
 message UpdateOAuthClientRequest {
@@ -236,6 +239,9 @@ message UpdateOAuthClientRequest {
 
   // Whether PKCE (Proof Key for Code Exchange) is required for the oauth client during the authorization code flow.
   bool pkce_required = 6;
+
+  // URI where third-party initiated login requests are sent to the oauth client.
+  string initiate_login_uri = 9 [(length) = "<=1000"];
 }
 
 message DeleteOAuthClientRequest {

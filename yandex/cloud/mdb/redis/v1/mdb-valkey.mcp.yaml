@@ -91,6 +91,7 @@ services:
                     disabled: true
       - method: RescheduleMaintenance
       - method: StartFailover
+        wait: false
       - method: ListLogs
       - method: StreamLogs
         disabled: true

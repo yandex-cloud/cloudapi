@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package yandex.cloud.organizationmanager.v1;
 
+import "google/api/annotations.proto";
 import "google/protobuf/field_mask.proto";
 import "yandex/cloud/api/operation.proto";
 import "yandex/cloud/operation/operation.proto";
@@ -18,7 +19,11 @@ service GroupMappingService {
   // NOT_FOUND will be returned
   // If a federation exist, but has not ever been configured for group mapping
   // the call FAILED_PRECONDITION will be returned.
-  rpc Get(GetGroupMappingRequest) returns (GetGroupMappingResponse);
+  rpc Get(GetGroupMappingRequest) returns (GetGroupMappingResponse) {
+    option (google.api.http) = {
+      get: "/organization-manager/v1/saml/federations/{federation_id}/groupMapping"
+    };
+  };
 
   // Adds a group mapping for a federation
   // If mapping already exist, ALREADY_EXISTS will be returned
@@ -26,6 +31,10 @@ service GroupMappingService {
     option (api.operation) = {
       metadata: "CreateGroupMappingMetadata"
       response: "GroupMapping"
+    };
+    option (google.api.http) = {
+      body: "*"
+      post: "/organization-manager/v1/saml/federations/{federation_id}/groupMapping"
     };
   };
 
@@ -42,6 +51,10 @@ service GroupMappingService {
       metadata: "UpdateGroupMappingMetadata"
       response: "GroupMapping"
     };
+    option (google.api.http) = {
+      body: "*"
+      patch: "/organization-manager/v1/saml/federations/{federation_id}/groupMapping"
+    };
   };
 
   // Deletes a group mapping. This will remove all the mapping items
@@ -51,11 +64,18 @@ service GroupMappingService {
       metadata: "DeleteGroupMappingMetadata"
       response: "google.protobuf.Empty"
     };
+    option (google.api.http) = {
+      delete: "/organization-manager/v1/saml/federations/{federation_id}/groupMapping"
+    };
   };
 
   // Returns all the group mappings items
   // Filtering is only supported by external_group_id or internal_group_id
-  rpc ListItems(ListGroupMappingItemsRequest) returns (ListGroupMappingItemsResponse);
+  rpc ListItems(ListGroupMappingItemsRequest) returns (ListGroupMappingItemsResponse) {
+    option (google.api.http) = {
+      get: "/organization-manager/v1/saml/federations/{federation_id}/groupMapping/items"
+    };
+  };
 
   // Updates group mapping items for a specified federation
   // Errors:
@@ -71,10 +91,15 @@ service GroupMappingService {
       metadata: "UpdateGroupMappingItemsMetadata"
       response: "UpdateGroupMappingItemsResponse"
     };
+    option (google.api.http) = {
+      body: "*"
+      patch: "/organization-manager/v1/saml/federations/{federation_id}/groupMapping/items"
+    };
   };
 }
 
 message GetGroupMappingRequest {
+  // ID of the federation.
   string federation_id = 1 [
     (length) = "<=50",
     (required) = true
@@ -82,6 +107,7 @@ message GetGroupMappingRequest {
 }
 
 message GetGroupMappingResponse {
+  // Group mapping for the federation.
   GroupMapping group_mapping = 1;
 }
 
@@ -99,6 +125,7 @@ message CreateGroupMappingRequest {
 }
 
 message CreateGroupMappingMetadata {
+  // ID of the federation.
   string federation_id = 1;
 }
 
@@ -118,6 +145,7 @@ message UpdateGroupMappingRequest {
 }
 
 message UpdateGroupMappingMetadata {
+  // ID of the federation.
   string federation_id = 1;
 }
 
@@ -130,6 +158,7 @@ message DeleteGroupMappingRequest {
 }
 
 message DeleteGroupMappingMetadata {
+  // ID of the federation.
   string federation_id = 1;
 }
 
@@ -149,7 +178,10 @@ message UpdateGroupMappingItemsRequest {
 
 // Message describes the user's request to change (add or remove) a single group mapping.
 message GroupMappingItemDelta {
+  // Group mapping item to add or remove.
   GroupMappingItem item = 1;
+
+  // Action to apply to the item.
   Action action = 2;
   enum Action {
     ACTION_UNSPECIFIED = 0;
@@ -163,6 +195,7 @@ message GroupMappingItemDelta {
 }
 
 message UpdateGroupMappingItemsMetadata {
+  // ID of the federation.
   string federation_id = 1;
 }
 
@@ -174,16 +207,26 @@ message UpdateGroupMappingItemsResponse {
 }
 
 message ListGroupMappingItemsRequest {
+  // ID of the federation.
   string federation_id = 1 [
     (length) = "<=50",
     (required) = true
   ];
+
+  // Maximum number of items to return.
   int64 page_size = 2 [(value) = "0-1000"];
+
+  // Page token from the previous list response.
   string page_token = 3 [(length) = "<=2000"];
+
+  // Filter by `external_group_id` or `internal_group_id`.
   string filter = 4 [(length) = "<=1000"];
 }
 
 message ListGroupMappingItemsResponse {
+  // Group mapping items for the federation.
   repeated GroupMappingItem group_mapping_items = 1;
+
+  // Token for the next page. Empty when there are no more results.
   string next_page_token = 2;
 }

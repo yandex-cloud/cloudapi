@@ -11,18 +11,23 @@ services:
       - method: Get
       - method: List
       - method: Create
+        wait: false
         input:
           - field: maintenance_window # Replaced by maintenance_windows (plural).
             disabled: true
       - method: Update
+        wait: false
         input:
           - field: maintenance_window # Replaced by maintenance_windows (plural).
             disabled: true
       - method: Expand
+        wait: false
       - method: Delete
         disabled: true
       - method: Start
+        wait: false
       - method: Stop
+        wait: false
       - method: Move
       - method: RescheduleMaintenance
       - method: ListOperations
@@ -32,7 +37,9 @@ services:
       - method: StreamLogs
       - method: ListBackups
       - method: Backup
+        wait: false
       - method: Restore
+        wait: false
         input:
           - field: maintenance_window # Replaced by maintenance_windows (plural).
             disabled: true

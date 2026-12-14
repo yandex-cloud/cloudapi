@@ -7,10 +7,15 @@ services:
       - method: Get
       - method: List
       - method: Create
+        wait: false
       - method: Update
+        wait: false
       - method: Delete
+        wait: false
       - method: Stop
+        wait: false
       - method: Start
+        wait: false
       - method: RescheduleMaintenance
       - method: ListNodeGroups
       - method: ListOperations
@@ -25,8 +30,11 @@ services:
       - method: Get
       - method: List
       - method: Create
+        wait: false
       - method: Update
+        wait: false
       - method: Delete
+        wait: false
       - method: ListOperations
       - method: ListNodes
 

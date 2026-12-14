@@ -7,6 +7,7 @@ services:
       - method: Update
       - method: Delete
       - method: DeployRevision
+        wait: false
       - method: Rollback
       - method: GetRevision
       - method: ListRevisions

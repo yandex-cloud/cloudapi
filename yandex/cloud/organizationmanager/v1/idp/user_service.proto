@@ -162,6 +162,26 @@ service UserService {
     };
   };
 
+  // Returns the current sign-in block caused by failed password attempts for the specified user.
+  rpc GetUserBlock(GetUserBlockRequest) returns (GetUserBlockResponse) {
+    option (google.api.http) = {
+      get: "/organization-manager/v1/idp/users/{user_id}:getUserBlock"
+    };
+  };
+
+  // Removes all sign-in blocks caused by failed password attempts for the specified user
+  // and clears the user's failed attempt count.
+  rpc RemoveUserBlock(RemoveUserBlockRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "RemoveUserBlockMetadata"
+      response: "google.protobuf.Empty"
+    };
+    option (google.api.http) = {
+      body: "*"
+      post: "/organization-manager/v1/idp/users/{user_id}:removeUserBlock"
+    };
+  };
+
   // Streams password changes for a IdentityHub sync agent to process.
   rpc GetPasswordChanges(stream GetPasswordChangesRequest) returns (stream GetPasswordChangesResponse);
 
@@ -631,6 +651,42 @@ message ResolvedUser {
 message ResolveExternalIdsResponse {
   // List of resolved users.
   repeated ResolvedUser resolved_users = 1;
+}
+
+// Request to get the sign-in block for a user.
+message GetUserBlockRequest {
+  // ID of the user to check.
+  string user_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+}
+
+// Response for the [UserService.GetUserBlock] operation.
+message GetUserBlockResponse {
+  // Active sign-in block with the latest expiration time. Omitted if the user has no active blocks.
+  UserBlock user_block = 1;
+}
+
+// A temporary sign-in block caused by failed password attempts.
+message UserBlock {
+  // Time when the block expires.
+  google.protobuf.Timestamp expires_at = 1;
+}
+
+// Request to remove a user's sign-in blocks.
+message RemoveUserBlockRequest {
+  // ID of the user to unblock.
+  string user_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+}
+
+// Metadata for the [UserService.RemoveUserBlock] operation.
+message RemoveUserBlockMetadata {
+  // ID of the user whose sign-in blocks are being removed.
+  string user_id = 1;
 }
 
 // Error details from LDAP password writeback.

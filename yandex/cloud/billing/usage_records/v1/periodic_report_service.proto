@@ -1,0 +1,197 @@
+syntax = "proto3";
+
+package yandex.cloud.billing.usage_records.v1;
+
+import "google/protobuf/timestamp.proto";
+import "yandex/cloud/api/operation.proto";
+import "yandex/cloud/billing/usage_records/v1/common_types.proto";
+import "yandex/cloud/billing/usage_records/v1/exporter_task.proto";
+import "yandex/cloud/operation/operation.proto";
+import "yandex/cloud/validation.proto";
+
+option go_package = "github.com/yandex-cloud/go-genproto/yandex/cloud/billing/usage_records/v1;usageRecords";
+option java_package = "yandex.cloud.api.billing.usage_records.v1";
+
+// Schedules recurring usage reports in Object Storage.
+service PeriodicReportService {
+  // Creates a periodic usage report and optionally exports a historical period.
+  // Requires the billing.accounts.createExporterTask permission on the billing account.
+  rpc Create(CreatePeriodicReportRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "CreatePeriodicReportMetadata"
+      response: "ExporterTask"
+    };
+  };
+
+  // Lists periodic usage reports for the billing account.
+  // Requires the billing.accounts.listExporterTask permission on the billing account.
+  rpc List(ListPeriodicReportsRequest) returns (ExporterTaskList);
+
+  // Deletes a periodic report and stops its scheduled exports.
+  // Requires the billing.accounts.updateExporterTask permission on the billing account.
+  rpc Delete(DeletePeriodicReportRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "DeletePeriodicReportMetadata"
+      response: "ExporterTask"
+    };
+  };
+
+  // Resumes a failed periodic report after its failure has been resolved.
+  // Requires the billing.accounts.updateExporterTask permission on the billing account.
+  rpc Resume(ResumePeriodicReportRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "ResumePeriodicReportMetadata"
+      response: "ExporterTask"
+    };
+  };
+
+  // Schedules a new export for the given dates on an active periodic report.
+  // Requires the billing.accounts.updateExporterTask permission on the billing account.
+  // (-- api-linter: yc::1702::method-verb-prefix=disabled --)
+  rpc ForceReexport(ForceReexportRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "ForceReexportMetadata"
+      response: "google.protobuf.Empty"
+    };
+  };
+}
+
+// CreatePeriodicReportRequest contains parameters to starts new periodic report generation.
+message CreatePeriodicReportRequest {
+  // Billing account ID, for that periodic report should be created (required)
+  string billing_account_id = 1 [(required) = true];
+
+  // The name of S3 bucket, where reports should be stored (required)
+  string bucket = 2 [(required) = true];
+
+  // The path prefix inside bucket, where reports should be stored. If not provided, reports will be stored in bucket root.
+  string prefix = 3;
+
+  // Locale for reports: `ru` or `en` (required)
+  string locale = 4 [(required) = true];
+
+  // If true, result consumption report is aggregated by resources
+  bool include_resources = 5;
+
+  // If true, include subaccounts data in the exported consumption report
+  bool include_subaccounts = 9;
+
+  // The begin of past period for consumption report. If not specified, no past period will be exported.
+  google.protobuf.Timestamp start_date = 6;
+
+  // The end of past period for consumption report. If only `start_date` is specified, it is equal to it.
+  google.protobuf.Timestamp end_date = 7;
+
+  // ID of the service account used to upload reports to Object Storage.
+  string client_service_account = 8;
+}
+
+// CreatePeriodicReportMetadata is the operation metadata for generating periodic report operation
+message CreatePeriodicReportMetadata {
+  reserved 3;
+
+  // Billing account ID, for that periodic report should be created
+  string billing_account_id = 1;
+
+  // Bucket name to store reports
+  string bucket = 2;
+
+  // ID of the service account used to upload reports to Object Storage.
+  optional string client_service_account = 4;
+}
+
+// ListPeriodicReportsRequest contains parameters to get paginated list exporter tasks for provided BA
+message ListPeriodicReportsRequest {
+  // Billing account ID, that owns exporter tasks (required)
+  string billing_account_id = 1 [(required) = true];
+
+  // The list of exporter-task ids to filter result. If not set or empty, all ids are taken.
+  repeated string ids = 2;
+
+  // The list of buckets for exporter-tasks to filter result. If not set or empty, all buckets are taken.
+  repeated string buckets = 3;
+
+  // The list of exporter-task prefixes to filter result. If not set or empty, all prefixes are taken.
+  repeated string prefixes = 4;
+
+  // The field, that should be used to sort results.
+  ExporterTaskListOrderingField order_by = 5;
+
+  // The ordering mode (ascending or descending).
+  OrderingMode ordering_mode = 6;
+
+  // How many tasks should be returned for one page. Default value is 100.
+  int64 page_size = 7;
+
+  // The page token to provide results for specific page. Is empty for the first page and should be taken from the response of previous pages for the next ones.
+  string page_token = 8;
+}
+
+// ExporterTaskList is the response for getting paginated list of exporter tasks
+message ExporterTaskList {
+  // Periodic reports included in this page.
+  repeated ExporterTask tasks = 1;
+
+  // Token for the next page. An empty value indicates the last page.
+  string next_page_token = 2;
+}
+
+// DeletePeriodicReportRequest contains parameters for delete exporter task operation
+message DeletePeriodicReportRequest {
+  // Exporter task id, that should be deleted (required)
+  string id = 1 [(required) = true];
+
+  // Billing account ID, who owns exporter task (required)
+  string billing_account_id = 2 [(required) = true];
+}
+
+// DeletePeriodicReportMetadata is the operation metadata for delete exporter-task operation
+message DeletePeriodicReportMetadata {
+  // Billing account ID
+  string billing_account_id = 1;
+}
+
+// ResumePeriodicReportRequest contains parameters for resume exporter task operation
+message ResumePeriodicReportRequest {
+  // Exporter task id (required)
+  string id = 1 [(required) = true];
+
+  // Billing account ID, for that exporter task is created (required)
+  string billing_account_id = 2 [(required) = true];
+}
+
+// ResumePeriodicReportMetadata is the operation metadata for resume exporter-task operation
+message ResumePeriodicReportMetadata {
+  // Billing account ID
+  string billing_account_id = 1;
+}
+
+// ForceReexportRequest contains parameters for force-reexport exporter task operation
+message ForceReexportRequest {
+  // Exporter task id (required)
+  string exporter_task_id = 1 [(required) = true];
+
+  // Billing account ID, for that exporter task is created (required)
+  string billing_account_id = 2 [(required) = true];
+
+  // Start date for force-reexport
+  google.protobuf.Timestamp start_date = 3 [(required) = true];
+
+  // End date for force-reexport
+  google.protobuf.Timestamp end_date = 4 [(required) = true];
+}
+
+// ForceReexportMetadata contains parameters for force-reexport exporter task operation
+message ForceReexportMetadata {
+  // Exporter task id (required)
+  string exporter_task_id = 1 [(required) = true];
+
+  // Billing account ID, for that exporter task is created (required)
+  string billing_account_id = 2 [(required) = true];
+
+  // Start date for force-reexport
+  google.protobuf.Timestamp start_date = 3 [(required) = true];
+
+  // End date for force-reexport
+  google.protobuf.Timestamp end_date = 4 [(required) = true];
+}

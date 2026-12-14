@@ -1,0 +1,404 @@
+syntax = "proto3";
+
+package yandex.cloud.organizationmanager.v1.idp.application.radius;
+
+import "google/api/annotations.proto";
+import "google/protobuf/field_mask.proto";
+import "yandex/cloud/access/access.proto";
+import "yandex/cloud/api/operation.proto";
+import "yandex/cloud/operation/operation.proto";
+import "yandex/cloud/organizationmanager/v1/idp/application/radius/application.proto";
+import "yandex/cloud/validation.proto";
+
+option go_package = "github.com/yandex-cloud/go-genproto/yandex/cloud/organizationmanager/v1/idp/application/radius;radius";
+option java_package = "yandex.cloud.api.organizationmanager.v1.idp.application.radius";
+
+// A set of methods for managing RADIUS applications in the Identity Provider system.
+// Assignments and access bindings apply to the RADIUS application resource
+// (organization-manager.radiusApplication).
+service ApplicationService {
+  // Returns the specified RADIUS application.
+  rpc Get(GetApplicationRequest) returns (Application) {
+    option (google.api.http) = {
+      get: "/organization-manager/v1/idp/application/radius/applications/{application_id}"
+    };
+  };
+
+  // Retrieves the list of RADIUS applications in the specified organization.
+  rpc List(ListApplicationsRequest) returns (ListApplicationsResponse) {
+    option (google.api.http) = {
+      get: "/organization-manager/v1/idp/application/radius/applications"
+    };
+  };
+
+  // Creates a RADIUS application in the specified organization.
+  rpc Create(CreateApplicationRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "CreateApplicationMetadata"
+      response: "Application"
+    };
+    option (google.api.http) = {
+      body: "*"
+      post: "/organization-manager/v1/idp/application/radius/applications"
+    };
+  };
+
+  // Updates the specified RADIUS application.
+  rpc Update(UpdateApplicationRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "UpdateApplicationMetadata"
+      response: "Application"
+    };
+    option (google.api.http) = {
+      body: "*"
+      patch: "/organization-manager/v1/idp/application/radius/applications/{application_id}"
+    };
+  };
+
+  // Deletes the specified RADIUS application.
+  rpc Delete(DeleteApplicationRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "DeleteApplicationMetadata"
+      response: "google.protobuf.Empty"
+    };
+    option (google.api.http) = {
+      delete: "/organization-manager/v1/idp/application/radius/applications/{application_id}"
+    };
+  };
+
+  // Suspends the specified RADIUS application.
+  rpc Suspend(SuspendApplicationRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "SuspendApplicationMetadata"
+      response: "Application"
+    };
+    option (google.api.http) = {
+      body: "*"
+      post: "/organization-manager/v1/idp/application/radius/applications/{application_id}:suspend"
+    };
+  };
+
+  // Reactivates a previously suspended RADIUS application.
+  rpc Reactivate(ReactivateApplicationRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "ReactivateApplicationMetadata"
+      response: "Application"
+    };
+    option (google.api.http) = {
+      body: "*"
+      post: "/organization-manager/v1/idp/application/radius/applications/{application_id}:reactivate"
+    };
+  };
+
+  // Lists operations for the specified RADIUS application.
+  rpc ListOperations(ListApplicationOperationsRequest) returns (ListApplicationOperationsResponse) {
+    option (google.api.http) = {
+      get: "/organization-manager/v1/idp/application/radius/applications/{application_id}/operations"
+    };
+  };
+
+  // Lists access bindings for the specified RADIUS application.
+  rpc ListAccessBindings(access.ListAccessBindingsRequest) returns (access.ListAccessBindingsResponse) {
+    option (google.api.http) = {
+      get: "/organization-manager/v1/idp/application/radius/applications/{resource_id}:listAccessBindings"
+    };
+  };
+
+  // Sets access bindings for the specified RADIUS application.
+  rpc SetAccessBindings(access.SetAccessBindingsRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "access.SetAccessBindingsMetadata"
+      response: "access.AccessBindingsOperationResult"
+    };
+    option (google.api.http) = {
+      body: "*"
+      post: "/organization-manager/v1/idp/application/radius/applications/{resource_id}:setAccessBindings"
+    };
+  };
+
+  // Updates access bindings for the specified RADIUS application.
+  rpc UpdateAccessBindings(access.UpdateAccessBindingsRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "access.UpdateAccessBindingsMetadata"
+      response: "access.AccessBindingsOperationResult"
+    };
+    option (google.api.http) = {
+      body: "*"
+      patch: "/organization-manager/v1/idp/application/radius/applications/{resource_id}:updateAccessBindings"
+    };
+  };
+
+  // Lists assignments for the specified RADIUS application.
+  rpc ListAssignments(ListAssignmentsRequest) returns (ListAssignmentsResponse) {
+    option (google.api.http) = {
+      get: "/organization-manager/v1/idp/application/radius/applications/{application_id}:listAssignments"
+    };
+  };
+
+  // Updates assignments for the specified RADIUS application.
+  rpc UpdateAssignments(UpdateAssignmentsRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "UpdateAssignmentsMetadata"
+      response: "UpdateAssignmentsResponse"
+    };
+    option (google.api.http) = {
+      body: "*"
+      patch: "/organization-manager/v1/idp/application/radius/applications/{application_id}:updateAssignments"
+    };
+  };
+}
+
+// Request to get a RADIUS application by ID.
+message GetApplicationRequest {
+  // ID of the RADIUS application to return.
+  string application_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+}
+
+// Request to list RADIUS applications in an organization.
+message ListApplicationsRequest {
+  // ID of the organization to list applications in.
+  string organization_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+
+  // The maximum number of results per page to return.
+  int64 page_size = 2 [(value) = "0-1000"];
+
+  // Page token for pagination.
+  string page_token = 3 [(length) = "<=2000"];
+
+  // A filter expression that filters resources listed in the response.
+  string filter = 4 [(length) = "<=1000"];
+}
+
+// Response message for [ApplicationService.List].
+message ListApplicationsResponse {
+  // List of RADIUS applications.
+  repeated Application applications = 1;
+
+  // Token for getting the next page of the list.
+  string next_page_token = 2;
+}
+
+// Request to create a new RADIUS application.
+message CreateApplicationRequest {
+  // ID of the organization to create the application in.
+  string organization_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+
+  // Name of the RADIUS application.
+  string name = 2 [
+    (pattern) = "[a-z]([-a-z0-9]{0,61}[a-z0-9])?",
+    (required) = true
+  ];
+
+  // Description of the RADIUS application.
+  string description = 3 [(length) = "<=256"];
+
+  // Resource labels as `` key:value `` pairs.
+  map<string, string> labels = 4 [
+    (length) = "<=63",
+    (map_key) = {
+      length: "1-63"
+      pattern: "[a-z][-_0-9a-z]*"
+    },
+    (pattern) = "[-_0-9a-z]*",
+    (size) = "<=64"
+  ];
+}
+
+// Metadata for the [ApplicationService.Create] operation.
+message CreateApplicationMetadata {
+  // ID of the RADIUS application that is being created.
+  string application_id = 1;
+}
+
+// Request to update an existing RADIUS application.
+message UpdateApplicationRequest {
+  // ID of the RADIUS application to update.
+  string application_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+
+  // Field mask that specifies which fields of the application are going to be updated.
+  // The public API supports name, description and labels.
+  google.protobuf.FieldMask update_mask = 2;
+
+  // New name for the RADIUS application.
+  string name = 3 [(pattern) = "[a-z]([-a-z0-9]{0,61}[a-z0-9])?"];
+
+  // New description for the RADIUS application.
+  string description = 4 [(length) = "<=256"];
+
+  // New resource labels as `` key:value `` pairs.
+  map<string, string> labels = 5 [
+    (length) = "<=63",
+    (map_key) = {
+      length: "1-63"
+      pattern: "[a-z][-_0-9a-z]*"
+    },
+    (pattern) = "[-_0-9a-z]*",
+    (size) = "<=64"
+  ];
+}
+
+// Metadata for the [ApplicationService.Update] operation.
+message UpdateApplicationMetadata {
+  // ID of the RADIUS application that is being updated.
+  string application_id = 1;
+}
+
+// Request to delete a RADIUS application.
+message DeleteApplicationRequest {
+  // ID of the RADIUS application to delete.
+  string application_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+}
+
+// Metadata for the [ApplicationService.Delete] operation.
+message DeleteApplicationMetadata {
+  // ID of the RADIUS application that is being deleted.
+  string application_id = 1;
+}
+
+// Request to suspend a RADIUS application.
+message SuspendApplicationRequest {
+  // ID of the RADIUS application to suspend.
+  string application_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+}
+
+// Metadata for the [ApplicationService.Suspend] operation.
+message SuspendApplicationMetadata {
+  // ID of the RADIUS application that is being suspended.
+  string application_id = 1;
+}
+
+// Request to reactivate a suspended RADIUS application.
+message ReactivateApplicationRequest {
+  // ID of the RADIUS application to reactivate.
+  string application_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+}
+
+// Metadata for the [ApplicationService.Reactivate] operation.
+message ReactivateApplicationMetadata {
+  // ID of the RADIUS application that is being reactivated.
+  string application_id = 1;
+}
+
+// Request to list operations for a RADIUS application.
+message ListApplicationOperationsRequest {
+  // ID of the RADIUS application to list operations for.
+  string application_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+
+  // The maximum number of results per page to return.
+  int64 page_size = 2 [(value) = "0-1000"];
+
+  // Page token for pagination.
+  string page_token = 3 [(length) = "<=2000"];
+}
+
+// Response message for [ApplicationService.ListOperations].
+message ListApplicationOperationsResponse {
+  // List of operations.
+  repeated operation.Operation operations = 1;
+
+  // Token for getting the next page of the list.
+  string next_page_token = 2;
+}
+
+// An assignment granting the organization-manager.applications.user role
+// on a RADIUS application.
+message Assignment {
+  // ID of the subject being assigned.
+  string subject_id = 1 [
+    (length) = "<=100",
+    (required) = true
+  ];
+}
+
+// Actions that can be performed on assignments.
+enum AssignmentAction {
+  // The assignment action is not specified.
+  ASSIGNMENT_ACTION_UNSPECIFIED = 0;
+
+  // Add an assignment.
+  ADD = 1;
+
+  // Remove an assignment.
+  REMOVE = 2;
+}
+
+// A delta operation on assignments.
+message AssignmentDelta {
+  // Action to perform on the assignment.
+  AssignmentAction action = 1 [(required) = true];
+
+  // Assignment to perform the action on.
+  Assignment assignment = 2 [(required) = true];
+}
+
+// Response message for [ApplicationService.UpdateAssignments].
+message UpdateAssignmentsResponse {
+  // List of assignment deltas that were applied.
+  repeated AssignmentDelta assignment_deltas = 1;
+}
+
+// Request to list assignments for a RADIUS application.
+message ListAssignmentsRequest {
+  // ID of the RADIUS application to list assignments for.
+  string application_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+
+  // The maximum number of results per page to return.
+  int64 page_size = 2 [(value) = "0-1000"];
+
+  // Page token for pagination.
+  string page_token = 3 [(length) = "<=2000"];
+}
+
+// Response message for [ApplicationService.ListAssignments].
+message ListAssignmentsResponse {
+  // List of assignments.
+  repeated Assignment assignments = 1;
+
+  // Token for getting the next page of the list.
+  string next_page_token = 2;
+}
+
+// Request to update assignments for a RADIUS application.
+message UpdateAssignmentsRequest {
+  // ID of the RADIUS application to update assignments for.
+  string application_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+
+  // List of assignment deltas to apply.
+  repeated AssignmentDelta assignment_deltas = 2 [(size) = "1-1000"];
+}
+
+// Metadata for the [ApplicationService.UpdateAssignments] operation.
+message UpdateAssignmentsMetadata {
+  // ID of the RADIUS application whose assignments are being updated.
+  string application_id = 1;
+}

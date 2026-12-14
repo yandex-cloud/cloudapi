@@ -11,21 +11,28 @@ services:
       - method: Get
       - method: List
       - method: Create
+        wait: false
         input:
           - field: maintenance_window # Replaced by maintenance_windows (plural).
             disabled: true
       - method: Update
+        wait: false
         input:
           - field: maintenance_window # Replaced by maintenance_windows (plural).
             disabled: true
       - method: Delete
         disabled: true
       - method: AddSubcluster
+        wait: false
       - method: Start
+        wait: false
       - method: Stop
+        wait: false
       - method: Move
       - method: Backup
+        wait: false
       - method: Restore
+        wait: false
       - method: RescheduleMaintenance
       - method: ListLogs
       - method: StreamLogs
@@ -33,13 +40,17 @@ services:
       - method: ListBackups
       - method: ListHosts
       - method: AddHosts
+        wait: false
       - method: UpdateHosts
+        wait: false
       - method: DeleteHosts
         disabled: true
       - method: ResetupHosts
+        wait: false
       - method: GetShard
       - method: ListShards
       - method: AddShard
+        wait: false
       - method: DeleteShard
         disabled: true
       - method: ListAccessBindings
@@ -52,6 +63,7 @@ services:
       - method: Get
       - method: List
       - method: Create
+        wait: false
       - method: Delete
         disabled: true
 

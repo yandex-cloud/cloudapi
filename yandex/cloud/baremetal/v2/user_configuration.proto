@@ -113,7 +113,7 @@ message UserConfiguration {
   ServerType server_type = 14 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // ID of the product selected for the server order.
-  // To get available product IDs, use [ConfigurationService.ListServerProducts].
+  // Use the key of a configuration label of type `server_product`.
   // Leave empty to order a general-purpose server.
   string server_product_id = 17 [
     (google.api.field_behavior) = OPTIONAL,

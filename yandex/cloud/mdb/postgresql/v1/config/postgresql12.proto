@@ -525,7 +525,7 @@ message PostgresqlConfig12 {
   google.protobuf.DoubleValue random_page_cost = 71 [(value) = ">=0"];
 
   // Sets the maximum number of simultaneously running autovacuum worker processes.
-  google.protobuf.Int64Value autovacuum_max_workers = 72 [(value) = "1-32"];
+  google.protobuf.Int64Value autovacuum_max_workers = 72 [(value) = "1-128"];
 
   // Vacuum cost delay in milliseconds, for autovacuum.
   google.protobuf.Int64Value autovacuum_vacuum_cost_delay = 73 [(value) = "-1-100"];
