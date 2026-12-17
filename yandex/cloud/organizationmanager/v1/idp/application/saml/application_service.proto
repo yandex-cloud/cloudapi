@@ -229,6 +229,13 @@ message CreateApplicationRequest {
 
   // Group claims settings for the SAML application.
   GroupClaimsSettings group_claims_settings = 8;
+
+  // Whether the application is visible to assigned users in the My Applications portal.
+  // Default value: false.
+  bool visible_in_my_apps = 9;
+
+  // Convenient name of the application.
+  string display_name = 10 [(length) = "<=256"];
 }
 
 // Security settings specification for SAML application creation.
@@ -300,6 +307,13 @@ message UpdateApplicationRequest {
 
   // New group claims settings for the SAML application.
   GroupClaimsSettings group_claims_settings = 9;
+
+  // Whether the application is visible to assigned users in the My Applications portal.
+  // Default value: false.
+  bool visible_in_my_apps = 10;
+
+  // Convenient name of the application.
+  string display_name = 11 [(length) = "<=256"];
 }
 
 // Metadata for the [ApplicationService.Update] operation.

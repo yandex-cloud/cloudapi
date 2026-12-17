@@ -301,6 +301,9 @@ message IcebergS3ConnectionSpec {
   oneof storage {
     // Configuration for connection to S3 storage.
     ExternalIcebergS3StorageSpec external_s3 = 1;
+
+    // Configuration for connection to YC Object Storage.
+    YandexObjectStorageIcebergStorageSpec yandex_object_storage = 2;
   }
 }
 
@@ -316,6 +319,11 @@ message ExternalIcebergS3StorageSpec {
 
   // AWS region. Default is 'us-east-1'.
   string region = 4;
+}
+
+message YandexObjectStorageIcebergStorageSpec {
+  string bucket = 1 [(required) = true];
+  string service_account_id = 2;
 }
 
 message IcebergTablesConfigSpec {
@@ -627,6 +635,9 @@ message IcebergS3Connection {
   oneof storage {
     // Configuration for connection to S3 storage.
     ExternalIcebergS3Storage external_s3 = 1;
+
+    // Configuration for connection to Yandex Object Storage.
+    YandexObjectStorageIcebergStorage yandex_object_storage = 2;
   }
 }
 
@@ -639,6 +650,14 @@ message ExternalIcebergS3Storage {
 
   // AWS region. Default is 'us-east-1'.
   string region = 3;
+}
+
+message YandexObjectStorageIcebergStorage {
+  // Name of the Object Storage bucket.
+  string bucket = 1;
+
+  // ID of the service account used for access to Object Storage.
+  string service_account_id = 2;
 }
 
 message IcebergTablesConfig {

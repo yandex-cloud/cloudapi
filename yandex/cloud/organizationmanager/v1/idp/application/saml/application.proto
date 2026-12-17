@@ -67,6 +67,13 @@ message Application {
 
   // Identity provider metadata for the SAML application.
   IdentityProviderMetadata identity_provider_metadata = 13;
+
+  // Whether the application is visible to assigned users in the My Applications portal.
+  // Default value: false.
+  bool visible_in_my_apps = 14;
+
+  // Convenient name of the application.
+  string display_name = 15;
 }
 
 // Identity provider metadata for SAML applications.
@@ -97,6 +104,9 @@ message ServiceProvider {
 
   // Single Logout Service URLs.
   repeated SingleLogoutServiceURL slo_urls = 3 [(size) = "0-100"];
+
+  // SP-initiated sign-on URL.
+  string sign_on_url = 4 [(length) = "<=8000"];
 }
 
 // Assertion Consumer Service URL configuration.

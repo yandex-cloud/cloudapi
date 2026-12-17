@@ -54,4 +54,7 @@ message Application {
 
   // Modification timestamp.
   google.protobuf.Timestamp updated_at = 8;
+
+  // Convenient name of the application.
+  string display_name = 9;
 }

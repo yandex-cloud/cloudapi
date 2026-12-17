@@ -211,6 +211,9 @@ message CreateApplicationRequest {
     (pattern) = "[-_0-9a-z]*",
     (size) = "<=64"
   ];
+
+  // Convenient name of the application.
+  string display_name = 5 [(length) = "<=256"];
 }
 
 // Metadata for the [ApplicationService.Create] operation.
@@ -228,7 +231,7 @@ message UpdateApplicationRequest {
   ];
 
   // Field mask that specifies which fields of the application are going to be updated.
-  // The public API supports name, description and labels.
+  // Supported fields are name, description, labels and display_name.
   google.protobuf.FieldMask update_mask = 2;
 
   // New name for the RADIUS application.
@@ -247,6 +250,9 @@ message UpdateApplicationRequest {
     (pattern) = "[-_0-9a-z]*",
     (size) = "<=64"
   ];
+
+  // Convenient name of the application.
+  string display_name = 6 [(length) = "<=256"];
 }
 
 // Metadata for the [ApplicationService.Update] operation.

@@ -802,6 +802,12 @@ message InventoryConfiguration {
 
     // The S3 Intelligent-Tiering access tier of the object.
     INTELLIGENT_TIERING_ACCESS_TIER = 13;
+
+    // The Object Lock event hold status.
+    OBJECT_LOCK_EVENT_HOLD_STATUS = 14;
+
+    // The Object Lock event hold duration, reported with its unit in days or years.
+    OBJECT_LOCK_EVENT_HOLD_DURATION = 15;
   }
 
   // The ID used to identify the inventory configuration.

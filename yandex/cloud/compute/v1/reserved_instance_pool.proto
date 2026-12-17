@@ -18,7 +18,9 @@ message ReservedInstancePool {
     // Number of slots used by running instances
     int64 used = 2;
 
-    // Number of slots available for instances (but not currently used)
+    // Number of slots available for instances (but not currently used).
+    // When allow_oversubscription is false, slots reserved for non-running instances are counted as occupied and excluded from available slots.
+    // When allow_oversubscription is true, non-running instances do not affect the number of available slots.
     int64 available = 3;
 
     // Number of slots unavailable for some reason (for example because of underlying host failure)
@@ -26,6 +28,10 @@ message ReservedInstancePool {
 
     // Number of slots requested for async update, but still waiting for resources and not yet available for usage
     int64 pending = 5;
+
+    // Number of slots reserved for non-running instances of the pool.
+    // Used only when allow_oversubscription is false; otherwise, this value is zero.
+    int64 occupied = 6;
   }
 
   message InstanceStats {

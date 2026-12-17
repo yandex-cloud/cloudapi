@@ -464,6 +464,7 @@ message CreateClusterRequest {
   // Deletion Protection inhibits deletion of the cluster
   bool deletion_protection = 12;
 
+  // Deprecated. Use maintenance_windows instead.
   // Maintenance window settings for the cluster.
   MaintenanceWindow maintenance_window = 13 [deprecated = true];
 
@@ -522,6 +523,7 @@ message UpdateClusterRequest {
     (pattern) = "[a-zA-Z0-9_-]*"
   ];
 
+  // Deprecated. Use maintenance_windows instead.
   // New maintenance window settings for the cluster.
   MaintenanceWindow maintenance_window = 7 [deprecated = true];
 
@@ -628,7 +630,7 @@ message BackupClusterMetadata {
 message RestoreClusterRequest {
   // ID of the backup to create a cluster from.
   // To get the backup ID, use a [ClusterService.ListBackups] request.
-  string backup_id = 1 [(required) = true];
+  string backup_id = 1 [(required) = false];
 
   // Name of the new StoreDoc cluster. The name must be unique within the folder.
   // The name can't be changed after the StoreDoc cluster is created.
@@ -682,6 +684,7 @@ message RestoreClusterRequest {
   // Deletion Protection inhibits deletion of the cluster
   bool deletion_protection = 12;
 
+  // Deprecated. Use maintenance_windows instead.
   // Maintenance window settings for the cluster.
   MaintenanceWindow maintenance_window = 13 [deprecated = true];
 

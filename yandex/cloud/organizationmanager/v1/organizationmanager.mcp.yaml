@@ -47,3 +47,56 @@ services:
         input:
           - field: user_ssh_key_id
             description: ID of the user SSH key to delete.
+
+  - name: yandex/cloud/organizationmanager/v1/saml/FederationService
+    tools:
+      - method: AddUserAccounts
+      - method: DeleteUserAccounts
+      - method: SuspendUserAccounts
+      - method: ReactivateUserAccounts
+
+  - name: yandex/cloud/organizationmanager/v1/idp/UserService
+    tools:
+      - method: Suspend
+      - method: Reactivate
+      - method: GeneratePassword
+        tags:
+          - sensitive
+      - method: SetOthersPassword
+        tags:
+          - sensitive
+
+  - name: yandex/cloud/organizationmanager/v1/idp/application/oauth/ApplicationService
+    tools:
+      - method: Delete
+      - method: Suspend
+      - method: Reactivate
+      - method: UpdateAssignments
+
+  - name: yandex/cloud/organizationmanager/v1/idp/application/saml/ApplicationService
+    tools:
+      - method: Delete
+      - method: Suspend
+      - method: Reactivate
+      - method: UpdateAssignments
+      - method: ListSupportedAttributeValues
+
+  - name: yandex/cloud/organizationmanager/v1/policy/AuthenticationPolicyRuleService
+    tools:
+      - method: Get
+      - method: List
+      - method: Create
+      - method: Update
+      - method: Delete
+      - method: Activate
+      - method: Deactivate
+
+  - name: yandex/cloud/organizationmanager/v1/MfaEnforcementService
+    tools:
+      - method: Create
+      - method: Update
+      - method: Delete
+      - method: Activate
+      - method: Deactivate
+      - method: UpdateAudience
+      - method: UpdateExcludedAudience
