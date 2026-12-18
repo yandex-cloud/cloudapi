@@ -67,6 +67,8 @@ message TrunkConnectionTicket {
 }
 
 message TrunkConnectionTicketSpec {
+  reserved 8 to 9;
+
   message SinglePortDirectJoint {
     // Type of transceiver that the trunkConnection is deployed on.
     common.TransceiverType transceiver_type = 1 [(required) = true];
@@ -113,4 +115,14 @@ message TrunkConnectionTicketSpec {
 
   // Deletion protection flag for the future TrunkConnection.
   bool deletion_protection = 7;
+  oneof joint {
+    // Single-port joint config.
+    SinglePortDirectJoint single_port_direct_joint = 10;
+
+    // LAG joint config.
+    LagDirectJoint lag_direct_joint = 11;
+
+    // Partner-managed joint config.
+    PartnerJoint partner_joint = 12;
+  }
 }
