@@ -109,6 +109,49 @@ services:
       - method: Disable
       - method: ResolveAgent
 
+  - name: SubjectDetailsService
+    tools:
+      - method: Get
+        tags:
+          - sensitive
+        input:
+          - field: resource_context
+            inner:
+              - field: type
+                description: Use organization-manager.organization for an organization.
+          - field: field_mask
+            description: |-
+              Comma-separated camelCase paths of Subject fields to return.
+              An omitted mask does not request all fields.
+
+      - method: List
+        tags:
+          - sensitive
+        input:
+          - field: resource_context
+            inner:
+              - field: type
+                description: Use organization-manager.organization for an organization.
+          - field: filter
+            description: CEL filter; subject.type == 1 selects user accounts.
+          - field: field_mask
+            description: |-
+              Comma-separated camelCase paths of Subject fields to return.
+              An omitted mask does not request all fields.
+
+      - method: BatchGet
+        tags:
+          - sensitive
+        input:
+          - field: field_mask
+            description: |-
+              Comma-separated camelCase paths of Subject fields to return.
+              An omitted mask does not request all fields.
+          - field: resource_context
+            inner:
+              - field: type
+                description: Use organization-manager.organization for an organization.
+
   - name: UserAccountService
     tools:
       - method: Get

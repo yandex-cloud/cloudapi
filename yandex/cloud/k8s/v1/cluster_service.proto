@@ -307,6 +307,8 @@ message UpdateClusterMetadata {
 }
 
 message CreateClusterRequest {
+  reserved 16;
+
   // ID of the folder to create a Kubernetes cluster in.
   // To get the folder ID use a [yandex.cloud.resourcemanager.v1.FolderService.List] request.
   string folder_id = 1 [(required) = true];
@@ -359,6 +361,18 @@ message CreateClusterRequest {
   KMSProvider kms_provider = 13;
   oneof network_implementation {
     Cilium cilium = 14;
+
+    // Managed networking in the cluster including VPC native routing (default on create when network_implementation is unset and network_policy.provider is not CALICO).
+    NativeNetworking native_networking = 17;
+
+    // Managed Calico CNI.
+    Calico calico = 18;
+
+    // Bring-your-own CNI - service manages VPC routes to direct traffic to pod IPs to the nodes the pods are deployed on.
+    ManageNetworkRoutes manage_network_routes = 19;
+
+    // Bring-your-own CNI - service does not manage VPC routes.
+    UnmanagedNetworking unmanaged_networking = 20;
   }
 
   WorkloadIdentityFederationSpec workload_identity_federation = 15;

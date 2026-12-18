@@ -12,6 +12,8 @@ option java_package = "yandex.cloud.api.k8s.v1";
 
 // A Kubernetes cluster.
 message Cluster {
+  reserved 22;
+
   enum Status {
     STATUS_UNSPECIFIED = 0;
 
@@ -104,6 +106,18 @@ message Cluster {
   string log_group_id = 18;
   oneof network_implementation {
     Cilium cilium = 19;
+
+    // Managed networking in the cluster including VPC native routing (default on create when network_implementation is unset and network_policy.provider is not CALICO).
+    NativeNetworking native_networking = 23;
+
+    // Managed Calico CNI.
+    Calico calico = 24;
+
+    // Bring-your-own CNI - service manages VPC routes to direct traffic to pod IPs to the nodes the pods are deployed on.
+    ManageNetworkRoutes manage_network_routes = 25;
+
+    // Bring-your-own CNI - service does not manage VPC routes.
+    UnmanagedNetworking unmanaged_networking = 26;
   }
 
   ScheduledMaintenance scheduled_maintenance = 20;
@@ -348,6 +362,22 @@ message Cilium {
   }
 
   RoutingMode routing_mode = 1;
+}
+
+// Managed networking in the cluster including VPC native routing (default on create when network_implementation is unset and network_policy.provider is not CALICO).
+message NativeNetworking {
+}
+
+// Managed Calico CNI.
+message Calico {
+}
+
+// Bring-your-own CNI - service manages VPC routes to direct traffic to pod IPs to the nodes the pods are deployed on.
+message ManageNetworkRoutes {
+}
+
+// Bring-your-own CNI - service does not manage VPC routes.
+message UnmanagedNetworking {
 }
 
 // WorkloadIdentityFederation contains configuration for workload identity federation.

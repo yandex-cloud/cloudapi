@@ -1128,6 +1128,9 @@ message PrimaryAddressSpec {
 
   // Internal DNS configuration
   repeated DnsRecordSpec dns_record_specs = 3;
+
+  // IP prefixes to delegate to the instance through this address.
+  repeated IpamCidrSpec delegated_prefix_specs = 4;
 }
 
 message OneToOneNatSpec {
@@ -1153,6 +1156,29 @@ message DnsRecordSpec {
 
   // When set to true, also create PTR DNS record (optional)
   bool ptr = 4;
+}
+
+// An existing IPAM CIDR or a request to allocate a prefix from an IPAM CIDR.
+message IpamCidrSpec {
+  oneof cidr_spec {
+    // ID of an existing IPAM CIDR to delegate.
+    // The length must be less than or equal to 50.
+    string ipam_cidr_id = 1;
+
+    // Allocate and delegate a prefix of the specified length from an IPAM CIDR.
+    PrefixLenSpec prefix_len_spec = 2;
+  }
+
+  // Configuration for allocating a prefix from an IPAM CIDR.
+  message PrefixLenSpec {
+    // ID of the IPAM CIDR to allocate the prefix from.
+    // The length must be less than or equal to 50.
+    // This field is required.
+    string source_ipam_cidr_id = 1;
+
+    // Length of the prefix to allocate, in bits. The value must be between 0 and 128.
+    int64 prefix_length = 2;
+  }
 }
 
 message MoveInstanceRequest {

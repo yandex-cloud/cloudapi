@@ -61,25 +61,69 @@ message PublicConnection {
   enum CloudServiceType {
     CLOUD_SERVICE_TYPE_UNSPECIFIED = 0;
     CLOUD_SERVICE_YANDEX = 1 [deprecated = true];
+
+    // Public Yandex Cloud IP ranges.
     CLOUD_SERVICE_ALL_PUBLIC = 2;
+
+    // Yandex Object Storage endpoints.
     CLOUD_SERVICE_S3 = 3;
+
+    // Yandex Cloud machine learning API endpoints.
     CLOUD_SERVICE_ML = 4;
+
+    // The Yandex Cloud API gateway.
     CLOUD_SERVICE_APIGW = 5;
+
+    // Yandex Container Registry endpoints.
     CLOUD_SERVICE_CONTAINER_REGISTRY = 6;
+
+    // The Yandex Cloud management console.
     CLOUD_SERVICE_CONSOLE = 7;
+
+    // Yandex Monitoring endpoints.
     CLOUD_SERVICE_MONITORING = 8;
+
+    // The YandexGPT text generation API.
     CLOUD_SERVICE_YANDEX_GPT = 9;
+
+    // All service API endpoints available over the public connection.
     CLOUD_SERVICES_ALL_API_ENDPOINT = 10;
+
+    // Yandex Message Queue endpoints.
     CLOUD_SERVICE_YMQ = 11;
+
+    // Yandex SpeechSense endpoints.
     CLOUD_SERVICE_SPEECH_SENSE = 12;
+
+    // The AI Studio assistant API.
     CLOUD_SERVICE_AI_ASSISTANT = 13;
+
+    // Public Yandex BareMetal networks.
+    CLOUD_SERVICE_BAREMETAL = 14;
+
+    // Yandex Cloud CDN networks.
+    CLOUD_SERVICE_CDN = 15;
+
+    // Yandex Smart Web Security networks.
+    CLOUD_SERVICE_SWS = 16;
+
+    // Cloud Gaming networks.
+    CLOUD_SERVICE_CLOUD_GAMING = 17;
   }
 
   enum Status {
     STATUS_UNSPECIFIED = 0;
+
+    // The public connection is being created.
     CREATING = 1;
+
+    // The public connection is being updated.
     UPDATING = 2;
+
+    // The public connection is being deleted.
     DELETING = 3;
+
+    // The public connection is active.
     ACTIVE = 4;
   }
 }

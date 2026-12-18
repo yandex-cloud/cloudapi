@@ -262,6 +262,9 @@ message PrimaryAddress {
 
   // Internal DNS configuration
   repeated DnsRecord dns_records = 3;
+
+  // IP prefixes delegated to the instance through this address.
+  repeated IpamCidr delegated_prefixes = 4;
 }
 
 message OneToOneNat {
@@ -288,6 +291,15 @@ message DnsRecord {
 
   // When true, indicates there is a corresponding auto-created PTR DNS record.
   bool ptr = 4;
+}
+
+// An IPAM CIDR delegated to the instance.
+message IpamCidr {
+  // ID of the delegated IPAM CIDR.
+  string ipam_cidr_id = 1;
+
+  // Delegated IP prefix in CIDR notation.
+  string prefix = 2;
 }
 
 enum IpVersion {
