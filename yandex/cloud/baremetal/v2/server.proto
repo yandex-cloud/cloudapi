@@ -170,7 +170,7 @@ message Server {
 }
 
 message NetworkInterface {
-  reserved 3 to 4, 7 to 10;
+  reserved 4, 7 to 10;
 
   // ID of the network interface.
   //
@@ -179,6 +179,9 @@ message NetworkInterface {
 
   // MAC address that is assigned to the network interface.
   string mac_address = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // MAC addresses of the physical ports in the link aggregation group (LAG).
+  repeated string lag_mac_addresses = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
   // Type of the network interface.
   //
   // One of elements is required.
