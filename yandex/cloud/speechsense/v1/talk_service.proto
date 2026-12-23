@@ -21,6 +21,7 @@ service TalkService {
   rpc UploadAsStream(stream StreamTalkRequest) returns (UploadTalkResponse);
 
   // rpc for uploading talk document as single message
+  // This method is available only via gRPC. REST is not supported.
   rpc Upload(UploadTalkRequest) returns (UploadTalkResponse) {
     option (google.api.http) = {
       body: "*"
@@ -29,6 +30,7 @@ service TalkService {
   };
 
   // rpc for uploading text talk document
+  // This method is available only via gRPC. REST is not supported.
   rpc UploadText(UploadTextRequest) returns (UploadTextResponse) {
     option (google.api.http) = {
       body: "*"

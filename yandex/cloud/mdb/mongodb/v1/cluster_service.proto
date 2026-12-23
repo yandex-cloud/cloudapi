@@ -321,6 +321,19 @@ service ClusterService {
     };
   };
 
+  // Switches primary to the specified hosts.
+  // (-- api-linter: yc::1702::method-verb-prefix=disabled --)
+  rpc PromoteHosts(PromoteHostsRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "PromoteHostsMetadata"
+      response: "google.protobuf.Empty"
+    };
+    option (google.api.http) = {
+      body: "*"
+      post: "/managed-mongodb/v1/clusters/{cluster_id}:promoteHosts"
+    };
+  };
+
   // Retrieves a list of access bindings for the specified StoreDoc cluster.
   rpc ListAccessBindings(access.ListAccessBindingsRequest) returns (access.ListAccessBindingsResponse) {
     option (google.api.http) = {
@@ -1286,6 +1299,28 @@ message StepdownHostsMetadata {
 
   // The ID of the availability zone stepdown hosts from.
   string zone_id = 3;
+}
+
+message PromoteHostsRequest {
+  // ID of the StoreDoc cluster.
+  string cluster_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+
+  // Target hosts for primary promotion. Currently exactly one host is supported.
+  repeated string host_names = 2 [
+    (length) = "<=253",
+    (size) = ">0"
+  ];
+}
+
+message PromoteHostsMetadata {
+  // ID of the StoreDoc cluster.
+  string cluster_id = 1;
+
+  // Target hosts for primary promotion.
+  repeated string host_names = 2;
 }
 
 message HostSpec {

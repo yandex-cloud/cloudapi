@@ -201,6 +201,10 @@ message UpdateUserRequest {
 
   // Deletion protection mode.
   DeletionProtectionMode deletion_protection_mode = 11;
+
+  // Constraints keyed by the REST field name in UserSettings.
+  // Including constraints in update_mask replaces all rules. An empty map clears them.
+  map<string, SettingConstraint> constraints = 12;
 }
 
 message UpdateUserMetadata {

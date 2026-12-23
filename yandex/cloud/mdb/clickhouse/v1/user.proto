@@ -12,6 +12,8 @@ option java_package = "yandex.cloud.api.mdb.clickhouse.v1";
 
 // A ClickHouse User resource. For more information, see the [Developer's guide](/docs/managed-clickhouse/concepts).
 message User {
+  reserved 10 to 1000;
+
   // User name.
   string name = 1 [(required) = true];
 
@@ -39,6 +41,9 @@ message User {
 
   // Deletion protection mode. Default value is `DELETION_PROTECTION_MODE_DISABLED`.
   DeletionProtectionMode deletion_protection_mode = 9;
+
+  // Constraints keyed by the REST field name in UserSettings (for example, maxExecutionTime).
+  map<string, SettingConstraint> constraints = 1001;
 }
 
 message Permission {
@@ -1858,6 +1863,18 @@ enum AuthMethod {
   AUTH_METHOD_IAM = 2;
 }
 
+// Constraints on changes to a user setting.
+message SettingConstraint {
+  // Inclusive lower bound for a numeric setting, as a decimal string in the setting's API units.
+  google.protobuf.StringValue min = 1;
+
+  // Inclusive upper bound for a numeric setting, as a decimal string in the setting's API units.
+  google.protobuf.StringValue max = 2;
+
+  // Whether the user is prevented from changing this setting.
+  bool readonly = 3;
+}
+
 message UserSpec {
   // User name.
   string name = 1 [
@@ -1890,4 +1907,7 @@ message UserSpec {
 
   // Deletion protection mode. Default value is `DELETION_PROTECTION_MODE_DISABLED`.
   DeletionProtectionMode deletion_protection_mode = 9;
+
+  // Constraints keyed by the REST field name in UserSettings (for example, maxExecutionTime).
+  map<string, SettingConstraint> constraints = 10;
 }
