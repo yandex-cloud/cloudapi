@@ -150,6 +150,8 @@ message SingleLogoutServiceURL {
 
 // Security settings for SAML applications.
 message SecuritySettings {
+  reserved 3;
+
   // Signature modes for SAML messages.
   enum SignatureMode {
     // The signature mode is not specified.
@@ -170,6 +172,51 @@ message SecuritySettings {
 
   // ID of the signature certificate to use.
   string signature_certificate_id = 2;
+
+  // Settings for encrypting responses.
+  ResponseEncryption response_encryption = 4;
+}
+
+// Settings for encrypting assertions in SAML responses.
+message ResponseEncryption {
+  // Algorithms for encrypting SAML assertions.
+  enum DataEncryptionAlgorithm {
+    // The data encryption algorithm is not specified.
+    DATA_ENCRYPTION_ALGORITHM_UNSPECIFIED = 0;
+
+    // AES in CBC mode with a 128-bit key.
+    AES_128_CBC = 1;
+
+    // AES in CBC mode with a 256-bit key.
+    AES_256_CBC = 2;
+  }
+
+  // Algorithms for encrypting the data encryption key.
+  enum KeyEncryptionAlgorithm {
+    // The key encryption algorithm is not specified.
+    KEY_ENCRYPTION_ALGORITHM_UNSPECIFIED = 0;
+
+    // RSA-OAEP with SHA-1.
+    RSA_OAEP_SHA1 = 1;
+
+    // RSA-OAEP with SHA-256.
+    RSA_OAEP_SHA256 = 2;
+  }
+
+  // Whether to encrypt assertions in SAML responses. Disabled by default.
+  bool require_response_encryption = 1;
+
+  // ID of the service provider certificate uploaded for this application with type ENCRYPT_RESPONSE.
+  // Required when encryption is enabled.
+  string encryption_certificate_id = 2;
+
+  // Algorithm for encrypting SAML assertions.
+  // Defaults to AES_128_CBC.
+  DataEncryptionAlgorithm data_encryption_algorithm = 3;
+
+  // Algorithm for encrypting the data encryption key.
+  // Defaults to RSA_OAEP_SHA1.
+  KeyEncryptionAlgorithm key_encryption_algorithm = 4;
 }
 
 // Attribute mapping configuration for SAML applications.

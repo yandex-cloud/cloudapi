@@ -64,6 +64,18 @@ service SignatureCertificateService {
     };
   };
 
+  // Uploads a service provider certificate for encrypting SAML responses.
+  // For SIGN_RESPONSE, use [SignatureCertificateService.Create].
+  rpc Upload(UploadSignatureCertificateRequest) returns (operation.Operation) {
+    option (api.operation) = {
+      metadata: "UploadSignatureCertificateMetadata"
+      response: "SignatureCertificate"
+    };
+    option (google.api.http) = {
+      body: "*"
+      post: "/organization-manager/v1/idp/application/saml/signature-certificates:upload"
+    };
+  };
 }
 
 // Request to get a signature certificate by ID.
@@ -91,6 +103,9 @@ message ListSignatureCertificatesRequest {
 
   // A filter expression that filters resources listed in the response.
   string filter = 4 [(length) = "<=1000"];
+
+  // Type of certificates to list.
+  SignatureCertificateType type = 5;
 }
 
 // Response message for [SignatureCertificateService.List].
@@ -158,4 +173,40 @@ message DeleteSignatureCertificateRequest {
 message DeleteSignatureCertificateMetadata {
   // ID of the signature certificate that is being deleted.
   string signature_certificate_id = 1;
+}
+
+// Request to upload a service provider certificate.
+message UploadSignatureCertificateRequest {
+  // ID of the SAML application to upload the certificate for.
+  string application_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+
+  // Intended use of the certificate.
+  SignatureCertificateType type = 2 [(required) = true];
+
+  // Raw content of certificate file.
+  string content = 3 [
+    (length) = "<=8000",
+    (required) = true
+  ];
+}
+
+// Metadata for the [SignatureCertificateService.Upload] operation.
+message UploadSignatureCertificateMetadata {
+  // ID of the uploaded certificate.
+  string signature_certificate_id = 1;
+}
+
+// Intended use of a SAML application certificate.
+enum SignatureCertificateType {
+  // The certificate type is not specified.
+  SIGNATURE_CERTIFICATE_TYPE_UNSPECIFIED = 0;
+
+  // Sign SAML responses.
+  SIGN_RESPONSE = 1;
+
+  // Encrypt assertions in SAML responses.
+  ENCRYPT_RESPONSE = 2;
 }
