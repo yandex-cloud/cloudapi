@@ -963,6 +963,9 @@ message RestoreClusterRequest {
   // Service account that will be used to access a Yandex Cloud resources
   string service_account_id = 24;
 
+  // Logging configuration for the restored cluster.
+  LoggingConfig logging = 26;
+
   // ID of the key to encrypt cluster disks.
   google.protobuf.StringValue disk_encryption_key_id = 14 [(pattern) = "[a-zA-Z0-9_.-]{0,50}"];
 }

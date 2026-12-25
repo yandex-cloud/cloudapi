@@ -88,6 +88,7 @@ service ClusterService {
       response: "Cluster"
     };
     option (google.api.http) = {
+      body: "*"
       post: "/managed-trino/v1/clusters/{cluster_id}:stop"
     };
   };

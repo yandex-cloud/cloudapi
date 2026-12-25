@@ -276,6 +276,24 @@ message GroupClaimsSettings {
 
   // Source of the group value provided to the application.
   GroupAttributeValue group_attribute_value = 3;
+
+  // Mapping of groups to SAML attribute values.
+  repeated GroupMappingEntry mapping = 4 [(size) = "<=1000"];
+}
+
+// Mapping of a group to SAML attribute values.
+message GroupMappingEntry {
+  // ID of the group. Subject IDs cannot contain whitespace or colons.
+  string group_id = 1 [
+    (length) = "<=50",
+    (required) = true
+  ];
+
+  // Values provided to the application for the group.
+  repeated string output_values = 2 [
+    (length) = "1-256",
+    (size) = "1-32"
+  ];
 }
 
 // Group distribution types for SAML applications.
